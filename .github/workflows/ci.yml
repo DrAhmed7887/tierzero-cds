@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install package and dev dependencies
+        run: python -m pip install --upgrade pip && pip install -e ".[dev]"
+      - name: Offline tests
+        run: pytest -v
+      - name: Benchmark (must produce zero drift in eval/results.json)
+        run: |
+          python eval/run_benchmark.py
+          git diff --exit-code eval/results.json
+      - name: Read-only store inspection leaves store/tierzero.rl byte-identical
+        run: |
+          python -m tierzero.cli inspect --json >/dev/null && git diff --exit-code store/tierzero.rl
+          python -m tierzero.cli check --drugs lisinopril spironolactone --k 4.1 --egfr 78
+          git diff --exit-code store/
+      - name: Pages entry point and docs assets exist
+        run: |
+          test -f index.html
+          grep -q 'web/index.html' index.html
+          test -f docs/workflow.svg
+      - name: JS syntax check
+        run: |
+          node --check web/data.js
+          python - <<'PY'
+          import re, pathlib
+          out = pathlib.Path("/tmp/inline_js")
+          out.mkdir(exist_ok=True)
+          n = 0
+          for page in ["web/index.html", "index.html"]:
+              html = pathlib.Path(page).read_text(encoding="utf-8")
+              blocks = [b for b in re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", html, re.S) if b.strip()]
+              assert blocks, f"no inline <script> found in {page}"
+              for b in blocks:
+                  (out / f"inline_{n}.js").write_text(b, encoding="utf-8")
+                  n += 1
+              print(f"{page}: {len(blocks)} inline script block(s) extracted")
+          PY
+          for f in /tmp/inline_js/inline_*.js; do node --check "$f"; done

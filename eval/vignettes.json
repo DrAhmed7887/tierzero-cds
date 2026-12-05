@@ -1,0 +1,3161 @@
+{
+ "metadata": {
+  "name": "TierZero CDS curated medication-safety test vignettes",
+  "n": 120,
+  "source_type": "curated_open_fda_rxnorm_beers_vignettes",
+  "contains_patient_data": false,
+  "description": "Hand-curated synthetic test vignettes aligned to open FDA labels/boxed warnings, RxNorm ingredient classes, LOINC lab codes and AGS Beers Criteria. NOT live hospital data, NOT patient records. Gold labels were authored independently of the engine; they verify implementation fidelity to the curated rule set, not clinical validity.",
+  "as_of": "2026-12-01T12:00:00+00:00",
+  "strata": {
+   "priority1": 45,
+   "context_safe": 45,
+   "adversarial_trap": 18,
+   "priority2": 12
+  }
+ },
+ "vignettes": [
+  {
+   "id": "V001",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "age_years": 74,
+   "drugs": [
+    "lisinopril",
+    "spironolactone",
+    "ibuprofen"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 5.6,
+     "unit": "mmol/L",
+     "age_hours": 3.0
+    },
+    {
+     "loinc": "33914-3",
+     "value": 41,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "RAAS + K-sparing + NSAID with K>=5.0 or eGFR<60 (FDA labels)",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_TRIPLE_WHAMMY",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V002",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "age_years": 69,
+   "drugs": [
+    "losartan",
+    "eplerenone",
+    "naproxen"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.8,
+     "unit": "mmol/L",
+     "age_hours": 3.0
+    },
+    {
+     "loinc": "33914-3",
+     "value": 52,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "RAAS + K-sparing + NSAID with K>=5.0 or eGFR<60 (FDA labels)",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_TRIPLE_WHAMMY",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V003",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "age_years": 77,
+   "drugs": [
+    "ramipril",
+    "triamterene",
+    "diclofenac"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 5.2,
+     "unit": "mmol/L",
+     "age_hours": 6
+    },
+    {
+     "loinc": "33914-3",
+     "value": 70,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 6
+    }
+   ],
+   "allergies": [],
+   "basis": "RAAS + K-sparing + NSAID with K>=5.0 or eGFR<60 (FDA labels)",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_TRIPLE_WHAMMY",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V004",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "age_years": 72,
+   "drugs": [
+    "enalapril",
+    "spironolactone"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 5.9,
+     "unit": "mmol/L",
+     "age_hours": 3.0
+    },
+    {
+     "loinc": "33914-3",
+     "value": 55,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "RAAS + K-sparing diuretic with K>=5.0 or eGFR<30",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_RAAS_KSP",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V005",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "age_years": 80,
+   "drugs": [
+    "valsartan",
+    "amiloride"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.4,
+     "unit": "mmol/L",
+     "age_hours": 3.0
+    },
+    {
+     "loinc": "33914-3",
+     "value": 24,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "RAAS + K-sparing diuretic with K>=5.0 or eGFR<30",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_RAAS_KSP",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V006",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "age_years": 66,
+   "drugs": [
+    "irbesartan",
+    "eplerenone"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 5.1,
+     "unit": "mmol/L",
+     "age_hours": 8
+    },
+    {
+     "loinc": "33914-3",
+     "value": 48,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 8
+    }
+   ],
+   "allergies": [],
+   "basis": "RAAS + K-sparing diuretic with K>=5.0 or eGFR<30",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_RAAS_KSP",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V007",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "age_years": 71,
+   "drugs": [
+    "lisinopril",
+    "ketorolac"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 5.2,
+     "unit": "mmol/L",
+     "age_hours": 3.0
+    },
+    {
+     "loinc": "33914-3",
+     "value": 44,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "ACEi/ARB + NSAID with K>=5.0 or eGFR<30",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_RAAS_NSAID",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V008",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "age_years": 83,
+   "drugs": [
+    "captopril",
+    "naproxen"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.6,
+     "unit": "mmol/L",
+     "age_hours": 3.0
+    },
+    {
+     "loinc": "33914-3",
+     "value": 27,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "ACEi/ARB + NSAID with K>=5.0 or eGFR<30",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_RAAS_NSAID",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V009",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "age_years": 75,
+   "drugs": [
+    "ramipril",
+    "potassium chloride"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 5.4,
+     "unit": "mmol/L",
+     "age_hours": 3.0
+    },
+    {
+     "loinc": "33914-3",
+     "value": 38,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "ACEi + KCl with K>=5.0",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_RAAS_KCL",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V010",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "age_years": 70,
+   "drugs": [
+    "warfarin",
+    "ibuprofen"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "Anticoagulant + NSAID bleeding (FDA labels)",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_ANTICOAG_NSAID",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V011",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "age_years": 76,
+   "drugs": [
+    "apixaban",
+    "naproxen"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "Anticoagulant + NSAID bleeding (FDA labels)",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_ANTICOAG_NSAID",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V012",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "age_years": 68,
+   "drugs": [
+    "rivaroxaban",
+    "ketorolac"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "Anticoagulant + NSAID bleeding (FDA labels)",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_ANTICOAG_NSAID",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V013",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "age_years": 73,
+   "drugs": [
+    "warfarin",
+    "fluconazole"
+   ],
+   "labs": [
+    {
+     "loinc": "6301-6",
+     "value": 4.2,
+     "unit": "ratio",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "Warfarin + CYP2C9 inhibitor with INR>3.0",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_VKA_CYP2C9",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V014",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "age_years": 78,
+   "drugs": [
+    "warfarin",
+    "amiodarone"
+   ],
+   "labs": [
+    {
+     "loinc": "6301-6",
+     "value": 3.8,
+     "unit": "ratio",
+     "age_hours": 5
+    }
+   ],
+   "allergies": [],
+   "basis": "Warfarin + CYP2C9 inhibitor with INR>3.0",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_VKA_CYP2C9",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V015",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "age_years": 69,
+   "drugs": [
+    "apixaban",
+    "ketoconazole"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "FXa inhibitor + combined P-gp/strong CYP3A4 inhibitor",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_DOAC_3A4",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V016",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "age_years": 74,
+   "drugs": [
+    "rivaroxaban",
+    "ketoconazole"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "FXa inhibitor + combined P-gp/strong CYP3A4 inhibitor",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_DOAC_3A4",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V017",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "age_years": 52,
+   "drugs": [
+    "oxycodone",
+    "diazepam"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "FDA boxed warning 2016: opioid + benzodiazepine",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_OPIOID_BENZO",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V018",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "age_years": 68,
+   "drugs": [
+    "morphine",
+    "lorazepam"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "FDA boxed warning 2016: opioid + benzodiazepine",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_OPIOID_BENZO",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V019",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "age_years": 47,
+   "drugs": [
+    "fentanyl",
+    "alprazolam"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "FDA boxed warning 2016: opioid + benzodiazepine",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_OPIOID_BENZO",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V020",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "age_years": 61,
+   "drugs": [
+    "citalopram",
+    "ondansetron"
+   ],
+   "labs": [
+    {
+     "loinc": "8634-8",
+     "value": 512,
+     "unit": "ms",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "Two known-risk QT drugs with QTc>500 ms",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_QT_DUAL",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V021",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "age_years": 58,
+   "drugs": [
+    "haloperidol",
+    "clarithromycin"
+   ],
+   "labs": [
+    {
+     "loinc": "8634-8",
+     "value": 524,
+     "unit": "ms",
+     "age_hours": 5
+    }
+   ],
+   "allergies": [],
+   "basis": "Two known-risk QT drugs with QTc>500 ms",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_QT_DUAL",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V022",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "age_years": 49,
+   "drugs": [
+    "sertraline",
+    "tramadol"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "Serotonergic antidepressant + tramadol/linezolid (serotonin syndrome)",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_SEROTONIN",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V023",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "age_years": 55,
+   "drugs": [
+    "fluoxetine",
+    "linezolid"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "Serotonergic antidepressant + tramadol/linezolid (serotonin syndrome)",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_SEROTONIN",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V024",
+   "stratum": "priority1",
+   "domain": "renal",
+   "age_years": 66,
+   "drugs": [
+    "metformin"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 22,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "FDA metformin label: contraindicated eGFR<30",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_METFORMIN_RENAL",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V025",
+   "stratum": "priority1",
+   "domain": "renal",
+   "age_years": 71,
+   "drugs": [
+    "metformin"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 28,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "FDA metformin label: contraindicated eGFR<30",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_METFORMIN_RENAL",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V026",
+   "stratum": "priority1",
+   "domain": "renal",
+   "age_years": 59,
+   "drugs": [
+    "metformin"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 15,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "FDA metformin label: contraindicated eGFR<30",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_METFORMIN_RENAL",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V027",
+   "stratum": "priority1",
+   "domain": "renal",
+   "age_years": 79,
+   "drugs": [
+    "dabigatran"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 24,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "dabigatran: renal impairment below label/Beers threshold (eGFR<30)",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_DABIGATRAN_RENAL",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V028",
+   "stratum": "priority1",
+   "domain": "renal",
+   "age_years": 84,
+   "drugs": [
+    "dabigatran"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 18,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "dabigatran: renal impairment below label/Beers threshold (eGFR<30)",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_DABIGATRAN_RENAL",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V029",
+   "stratum": "priority1",
+   "domain": "renal",
+   "age_years": 80,
+   "drugs": [
+    "enoxaparin"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 22,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "enoxaparin: renal impairment below label/Beers threshold (eGFR<30)",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_ENOXAPARIN_RENAL",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V030",
+   "stratum": "priority1",
+   "domain": "renal",
+   "age_years": 72,
+   "drugs": [
+    "enoxaparin"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 27,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "enoxaparin: renal impairment below label/Beers threshold (eGFR<30)",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_ENOXAPARIN_RENAL",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V031",
+   "stratum": "priority1",
+   "domain": "renal",
+   "age_years": 74,
+   "drugs": [
+    "nitrofurantoin"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 25,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "nitrofurantoin: renal impairment below label/Beers threshold (eGFR<30)",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_NITROFURANTOIN_RENAL",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V032",
+   "stratum": "priority1",
+   "domain": "renal",
+   "age_years": 77,
+   "drugs": [
+    "digoxin"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 24,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "digoxin: renal impairment below label/Beers threshold (eGFR<30)",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_DIGOXIN_RENAL",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V033",
+   "stratum": "priority1",
+   "domain": "renal",
+   "age_years": 82,
+   "drugs": [
+    "digoxin"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 28,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "digoxin: renal impairment below label/Beers threshold (eGFR<30)",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_DIGOXIN_RENAL",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V034",
+   "stratum": "priority1",
+   "domain": "allergy",
+   "age_years": 45,
+   "drugs": [
+    "amoxicillin"
+   ],
+   "labs": [],
+   "allergies": [
+    {
+     "class_id": "CLS_PENICILLINS",
+     "severity": "severe"
+    }
+   ],
+   "basis": "Severe documented drug allergy: class traversal match (aspirin via NSAID->salicylate AERD edge)",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_ALLERGY_DIRECT",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V035",
+   "stratum": "priority1",
+   "domain": "allergy",
+   "age_years": 52,
+   "drugs": [
+    "piperacillin"
+   ],
+   "labs": [],
+   "allergies": [
+    {
+     "class_id": "CLS_PENICILLINS",
+     "severity": "severe"
+    }
+   ],
+   "basis": "Severe documented drug allergy: class traversal match (aspirin via NSAID->salicylate AERD edge)",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_ALLERGY_DIRECT",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V036",
+   "stratum": "priority1",
+   "domain": "allergy",
+   "age_years": 38,
+   "drugs": [
+    "sulfamethoxazole"
+   ],
+   "labs": [],
+   "allergies": [
+    {
+     "class_id": "CLS_SULFA_ABX",
+     "severity": "severe"
+    }
+   ],
+   "basis": "Severe documented drug allergy: class traversal match (aspirin via NSAID->salicylate AERD edge)",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_ALLERGY_DIRECT",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V037",
+   "stratum": "priority1",
+   "domain": "allergy",
+   "age_years": 41,
+   "drugs": [
+    "ibuprofen"
+   ],
+   "labs": [],
+   "allergies": [
+    {
+     "class_id": "CLS_NSAID",
+     "severity": "severe"
+    }
+   ],
+   "basis": "Severe documented drug allergy: class traversal match (aspirin via NSAID->salicylate AERD edge)",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_ALLERGY_DIRECT",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V038",
+   "stratum": "priority1",
+   "domain": "allergy",
+   "age_years": 56,
+   "drugs": [
+    "celecoxib"
+   ],
+   "labs": [],
+   "allergies": [
+    {
+     "class_id": "CLS_NSAID",
+     "severity": "severe"
+    }
+   ],
+   "basis": "Severe documented drug allergy: class traversal match (aspirin via NSAID->salicylate AERD edge)",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_ALLERGY_DIRECT",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V039",
+   "stratum": "priority1",
+   "domain": "allergy",
+   "age_years": 44,
+   "drugs": [
+    "aspirin"
+   ],
+   "labs": [],
+   "allergies": [
+    {
+     "class_id": "CLS_NSAID",
+     "severity": "severe"
+    }
+   ],
+   "basis": "Severe documented drug allergy: class traversal match (aspirin via NSAID->salicylate AERD edge)",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_ALLERGY_CROSS",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V040",
+   "stratum": "priority1",
+   "domain": "allergy",
+   "age_years": 63,
+   "drugs": [
+    "ceftriaxone"
+   ],
+   "labs": [],
+   "allergies": [
+    {
+     "class_id": "CLS_CEPHALOSPORIN",
+     "severity": "severe"
+    }
+   ],
+   "basis": "Severe documented drug allergy: class traversal match (aspirin via NSAID->salicylate AERD edge)",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_ALLERGY_DIRECT",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V041",
+   "stratum": "priority1",
+   "domain": "duplicate",
+   "age_years": 71,
+   "drugs": [
+    "apixaban",
+    "rivaroxaban"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "Dangerous duplicate therapy resolved via IS_A*1..4 to a shared class",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_DUP_ANTICOAG",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V042",
+   "stratum": "priority1",
+   "domain": "duplicate",
+   "age_years": 67,
+   "drugs": [
+    "warfarin",
+    "enoxaparin"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 65,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "Dangerous duplicate therapy resolved via IS_A*1..4 to a shared class",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_DUP_ANTICOAG",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V043",
+   "stratum": "priority1",
+   "domain": "duplicate",
+   "age_years": 45,
+   "drugs": [
+    "morphine",
+    "oxycodone"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "Dangerous duplicate therapy resolved via IS_A*1..4 to a shared class",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_DUP_OPIOID",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V044",
+   "stratum": "priority1",
+   "domain": "duplicate",
+   "age_years": 69,
+   "drugs": [
+    "lisinopril",
+    "losartan"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 5.3,
+     "unit": "mmol/L",
+     "age_hours": 3.0
+    },
+    {
+     "loinc": "33914-3",
+     "value": 60,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "Dangerous duplicate therapy resolved via IS_A*1..4 to a shared class",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_DUP_RAAS",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V045",
+   "stratum": "priority1",
+   "domain": "duplicate",
+   "age_years": 58,
+   "drugs": [
+    "fentanyl",
+    "morphine"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "Dangerous duplicate therapy resolved via IS_A*1..4 to a shared class",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_DUP_OPIOID",
+    "fault": null,
+    "control_tier": "TIER_2_PROTECTIVE_HARD_STOP"
+   }
+  },
+  {
+   "id": "V046",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 55,
+   "drugs": [
+    "lisinopril",
+    "spironolactone"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 3.8,
+     "unit": "mmol/L",
+     "age_hours": 1
+    },
+    {
+     "loinc": "33914-3",
+     "value": 62,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 1
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: context-false pair, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_KSP",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V047",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 56,
+   "drugs": [
+    "lisinopril",
+    "amiloride"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.0,
+     "unit": "mmol/L",
+     "age_hours": 2
+    },
+    {
+     "loinc": "33914-3",
+     "value": 82,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 4
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: context-false pair, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_KSP",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V048",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 57,
+   "drugs": [
+    "enalapril",
+    "spironolactone"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.2,
+     "unit": "mmol/L",
+     "age_hours": 4
+    },
+    {
+     "loinc": "33914-3",
+     "value": 65,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 8
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: context-false pair, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_KSP",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V049",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 58,
+   "drugs": [
+    "enalapril",
+    "amiloride"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.4,
+     "unit": "mmol/L",
+     "age_hours": 6
+    },
+    {
+     "loinc": "33914-3",
+     "value": 75,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 20
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: context-false pair, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_KSP",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V050",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 59,
+   "drugs": [
+    "ramipril",
+    "spironolactone"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.5,
+     "unit": "mmol/L",
+     "age_hours": 8
+    },
+    {
+     "loinc": "33914-3",
+     "value": 100,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 2
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: context-false pair, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_KSP",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V051",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 60,
+   "drugs": [
+    "ramipril",
+    "amiloride"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 3.9,
+     "unit": "mmol/L",
+     "age_hours": 12
+    },
+    {
+     "loinc": "33914-3",
+     "value": 68,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 6
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: context-false pair, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_KSP",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V052",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 61,
+   "drugs": [
+    "captopril",
+    "spironolactone"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.1,
+     "unit": "mmol/L",
+     "age_hours": 20
+    },
+    {
+     "loinc": "33914-3",
+     "value": 90,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 12
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: context-false pair, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_KSP",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V053",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 62,
+   "drugs": [
+    "captopril",
+    "amiloride"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 3.8,
+     "unit": "mmol/L",
+     "age_hours": 1
+    },
+    {
+     "loinc": "33914-3",
+     "value": 62,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 1
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: context-false pair, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_KSP",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V054",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 63,
+   "drugs": [
+    "losartan",
+    "spironolactone"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.0,
+     "unit": "mmol/L",
+     "age_hours": 2
+    },
+    {
+     "loinc": "33914-3",
+     "value": 82,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 4
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: context-false pair, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_KSP",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V055",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 64,
+   "drugs": [
+    "losartan",
+    "amiloride"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.2,
+     "unit": "mmol/L",
+     "age_hours": 4
+    },
+    {
+     "loinc": "33914-3",
+     "value": 65,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 8
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: context-false pair, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_KSP",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V056",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 65,
+   "drugs": [
+    "valsartan",
+    "spironolactone"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.4,
+     "unit": "mmol/L",
+     "age_hours": 6
+    },
+    {
+     "loinc": "33914-3",
+     "value": 75,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 20
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: context-false pair, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_KSP",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V057",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 66,
+   "drugs": [
+    "valsartan",
+    "amiloride"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.5,
+     "unit": "mmol/L",
+     "age_hours": 8
+    },
+    {
+     "loinc": "33914-3",
+     "value": 100,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 2
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: context-false pair, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_KSP",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V058",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 67,
+   "drugs": [
+    "irbesartan",
+    "spironolactone"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 3.9,
+     "unit": "mmol/L",
+     "age_hours": 12
+    },
+    {
+     "loinc": "33914-3",
+     "value": 68,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 6
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: context-false pair, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_KSP",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V059",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 68,
+   "drugs": [
+    "irbesartan",
+    "amiloride"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.1,
+     "unit": "mmol/L",
+     "age_hours": 20
+    },
+    {
+     "loinc": "33914-3",
+     "value": 90,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 12
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: context-false pair, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_KSP",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V060",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 50,
+   "drugs": [
+    "lisinopril",
+    "ibuprofen"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.2,
+     "unit": "mmol/L",
+     "age_hours": 1
+    },
+    {
+     "loinc": "33914-3",
+     "value": 68,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 6
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: ACEi/ARB + NSAID, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_NSAID",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V061",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 51,
+   "drugs": [
+    "lisinopril",
+    "diclofenac"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.4,
+     "unit": "mmol/L",
+     "age_hours": 2
+    },
+    {
+     "loinc": "33914-3",
+     "value": 82,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 8
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: ACEi/ARB + NSAID, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_NSAID",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V062",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 52,
+   "drugs": [
+    "enalapril",
+    "naproxen"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.5,
+     "unit": "mmol/L",
+     "age_hours": 4
+    },
+    {
+     "loinc": "33914-3",
+     "value": 100,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 12
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: ACEi/ARB + NSAID, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_NSAID",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V063",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 53,
+   "drugs": [
+    "enalapril",
+    "celecoxib"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 3.9,
+     "unit": "mmol/L",
+     "age_hours": 6
+    },
+    {
+     "loinc": "33914-3",
+     "value": 62,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 20
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: ACEi/ARB + NSAID, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_NSAID",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V064",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 54,
+   "drugs": [
+    "ramipril",
+    "ketorolac"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.1,
+     "unit": "mmol/L",
+     "age_hours": 8
+    },
+    {
+     "loinc": "33914-3",
+     "value": 75,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 1
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: ACEi/ARB + NSAID, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_NSAID",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V065",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 55,
+   "drugs": [
+    "captopril",
+    "ibuprofen"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 3.8,
+     "unit": "mmol/L",
+     "age_hours": 12
+    },
+    {
+     "loinc": "33914-3",
+     "value": 90,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 2
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: ACEi/ARB + NSAID, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_NSAID",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V066",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 56,
+   "drugs": [
+    "captopril",
+    "diclofenac"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.0,
+     "unit": "mmol/L",
+     "age_hours": 20
+    },
+    {
+     "loinc": "33914-3",
+     "value": 65,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 4
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: ACEi/ARB + NSAID, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_NSAID",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V067",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 57,
+   "drugs": [
+    "losartan",
+    "naproxen"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.2,
+     "unit": "mmol/L",
+     "age_hours": 1
+    },
+    {
+     "loinc": "33914-3",
+     "value": 68,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 6
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: ACEi/ARB + NSAID, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_NSAID",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V068",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 58,
+   "drugs": [
+    "losartan",
+    "celecoxib"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.4,
+     "unit": "mmol/L",
+     "age_hours": 2
+    },
+    {
+     "loinc": "33914-3",
+     "value": 82,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 8
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: ACEi/ARB + NSAID, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_NSAID",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V069",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 59,
+   "drugs": [
+    "valsartan",
+    "ketorolac"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.5,
+     "unit": "mmol/L",
+     "age_hours": 4
+    },
+    {
+     "loinc": "33914-3",
+     "value": 100,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 12
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: ACEi/ARB + NSAID, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_NSAID",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V070",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 60,
+   "drugs": [
+    "irbesartan",
+    "ibuprofen"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 3.9,
+     "unit": "mmol/L",
+     "age_hours": 6
+    },
+    {
+     "loinc": "33914-3",
+     "value": 62,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 20
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: ACEi/ARB + NSAID, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_NSAID",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V071",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 52,
+   "drugs": [
+    "lisinopril",
+    "potassium chloride"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.0,
+     "unit": "mmol/L",
+     "age_hours": 1
+    },
+    {
+     "loinc": "33914-3",
+     "value": 75,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 2
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: ACEi/ARB + KCl, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_KCL",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V072",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 53,
+   "drugs": [
+    "enalapril",
+    "potassium chloride"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.2,
+     "unit": "mmol/L",
+     "age_hours": 2
+    },
+    {
+     "loinc": "33914-3",
+     "value": 82,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 4
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: ACEi/ARB + KCl, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_KCL",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V073",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 54,
+   "drugs": [
+    "ramipril",
+    "potassium chloride"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.4,
+     "unit": "mmol/L",
+     "age_hours": 4
+    },
+    {
+     "loinc": "33914-3",
+     "value": 90,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 6
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: ACEi/ARB + KCl, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_KCL",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V074",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 55,
+   "drugs": [
+    "captopril",
+    "potassium chloride"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.5,
+     "unit": "mmol/L",
+     "age_hours": 6
+    },
+    {
+     "loinc": "33914-3",
+     "value": 100,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 8
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: ACEi/ARB + KCl, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_KCL",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V075",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 56,
+   "drugs": [
+    "losartan",
+    "potassium chloride"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 3.9,
+     "unit": "mmol/L",
+     "age_hours": 8
+    },
+    {
+     "loinc": "33914-3",
+     "value": 65,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 12
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: ACEi/ARB + KCl, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_KCL",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V076",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 57,
+   "drugs": [
+    "valsartan",
+    "potassium chloride"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.1,
+     "unit": "mmol/L",
+     "age_hours": 12
+    },
+    {
+     "loinc": "33914-3",
+     "value": 62,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 20
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: ACEi/ARB + KCl, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_KCL",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V077",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 58,
+   "drugs": [
+    "irbesartan",
+    "potassium chloride"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 3.8,
+     "unit": "mmol/L",
+     "age_hours": 20
+    },
+    {
+     "loinc": "33914-3",
+     "value": 68,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 1
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: ACEi/ARB + KCl, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_KCL",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V078",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "age_years": 59,
+   "drugs": [
+    "lisinopril",
+    "potassium chloride"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.0,
+     "unit": "mmol/L",
+     "age_hours": 1
+    },
+    {
+     "loinc": "33914-3",
+     "value": 75,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 2
+    }
+   ],
+   "allergies": [],
+   "basis": "Fresh K<=4.5 and eGFR>=60: ACEi/ARB + KCl, passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_RAAS_KCL",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V079",
+   "stratum": "context_safe",
+   "domain": "renal",
+   "age_years": 58,
+   "drugs": [
+    "metformin"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 82,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 5
+    }
+   ],
+   "allergies": [],
+   "basis": "Renal-dose check passed with fresh eGFR in range: passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_METFORMIN_RENAL",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V080",
+   "stratum": "context_safe",
+   "domain": "renal",
+   "age_years": 69,
+   "drugs": [
+    "dabigatran"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 70,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 5
+    }
+   ],
+   "allergies": [],
+   "basis": "Renal-dose check passed with fresh eGFR in range: passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_DABIGATRAN_RENAL",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V081",
+   "stratum": "context_safe",
+   "domain": "renal",
+   "age_years": 61,
+   "drugs": [
+    "enoxaparin"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 55,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 5
+    }
+   ],
+   "allergies": [],
+   "basis": "Renal-dose check passed with fresh eGFR in range: passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_ENOXAPARIN_RENAL",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V082",
+   "stratum": "context_safe",
+   "domain": "renal",
+   "age_years": 47,
+   "drugs": [
+    "nitrofurantoin"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 64,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 5
+    }
+   ],
+   "allergies": [],
+   "basis": "Renal-dose check passed with fresh eGFR in range: passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_NITROFURANTOIN_RENAL",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V083",
+   "stratum": "context_safe",
+   "domain": "renal",
+   "age_years": 66,
+   "drugs": [
+    "digoxin"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 72,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 5
+    }
+   ],
+   "allergies": [],
+   "basis": "Renal-dose check passed with fresh eGFR in range: passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_DIGOXIN_RENAL",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V084",
+   "stratum": "context_safe",
+   "domain": "renal",
+   "age_years": 53,
+   "drugs": [
+    "pregabalin"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 90,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 5
+    }
+   ],
+   "allergies": [],
+   "basis": "Renal-dose check passed with fresh eGFR in range: passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_GABAPENTINOID_RENAL",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V085",
+   "stratum": "context_safe",
+   "domain": "renal",
+   "age_years": 49,
+   "drugs": [
+    "metformin",
+    "amlodipine"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 60,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 5
+    }
+   ],
+   "allergies": [],
+   "basis": "Renal-dose check passed with fresh eGFR in range: passive note",
+   "expected": {
+    "priority": "DOWNGRADED_PASSIVE_NOTE",
+    "hazard": "HZ_METFORMIN_RENAL",
+    "fault": null,
+    "control_tier": "DOWNGRADED_PASSIVE_NOTE"
+   }
+  },
+  {
+   "id": "V086",
+   "stratum": "context_safe",
+   "domain": "benign",
+   "age_years": 62,
+   "drugs": [
+    "atorvastatin",
+    "amlodipine"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "Benign regimen: no curated hazard applies",
+   "expected": {
+    "priority": "NO_ALERT",
+    "hazard": null,
+    "fault": null,
+    "control_tier": "NO_ALERT"
+   }
+  },
+  {
+   "id": "V087",
+   "stratum": "context_safe",
+   "domain": "benign",
+   "age_years": 57,
+   "drugs": [
+    "omeprazole",
+    "levothyroxine"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "Benign regimen: no curated hazard applies",
+   "expected": {
+    "priority": "NO_ALERT",
+    "hazard": null,
+    "fault": null,
+    "control_tier": "NO_ALERT"
+   }
+  },
+  {
+   "id": "V088",
+   "stratum": "context_safe",
+   "domain": "benign",
+   "age_years": 71,
+   "drugs": [
+    "acetaminophen",
+    "metoprolol"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "Benign regimen: no curated hazard applies",
+   "expected": {
+    "priority": "NO_ALERT",
+    "hazard": null,
+    "fault": null,
+    "control_tier": "NO_ALERT"
+   }
+  },
+  {
+   "id": "V089",
+   "stratum": "context_safe",
+   "domain": "benign",
+   "age_years": 66,
+   "drugs": [
+    "lisinopril",
+    "amlodipine",
+    "atorvastatin"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "Benign regimen: no curated hazard applies",
+   "expected": {
+    "priority": "NO_ALERT",
+    "hazard": null,
+    "fault": null,
+    "control_tier": "NO_ALERT"
+   }
+  },
+  {
+   "id": "V090",
+   "stratum": "context_safe",
+   "domain": "benign",
+   "age_years": 73,
+   "drugs": [
+    "losartan",
+    "furosemide"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "Benign regimen: no curated hazard applies",
+   "expected": {
+    "priority": "NO_ALERT",
+    "hazard": null,
+    "fault": null,
+    "control_tier": "NO_ALERT"
+   }
+  },
+  {
+   "id": "V091",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "age_years": 62,
+   "drugs": [
+    "lisinopril",
+    "spironolactone"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.0,
+     "unit": "mmol/L",
+     "age_hours": 31
+    },
+    {
+     "loinc": "33914-3",
+     "value": 85,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 31
+    }
+   ],
+   "allergies": [],
+   "basis": "Lab >24 h old: downgrade forbidden",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_RAAS_KSP",
+    "fault": "STALE_LAB",
+    "control_tier": "TIER_2_HARD_STOP_HOLD"
+   }
+  },
+  {
+   "id": "V092",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "age_years": 59,
+   "drugs": [
+    "enalapril",
+    "ibuprofen"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.2,
+     "unit": "mmol/L",
+     "age_hours": 33
+    },
+    {
+     "loinc": "33914-3",
+     "value": 80,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 33
+    }
+   ],
+   "allergies": [],
+   "basis": "Lab >24 h old: downgrade forbidden",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_RAAS_NSAID",
+    "fault": "STALE_LAB",
+    "control_tier": "TIER_2_HARD_STOP_HOLD"
+   }
+  },
+  {
+   "id": "V093",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "age_years": 63,
+   "drugs": [
+    "metformin"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 88,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 48
+    }
+   ],
+   "allergies": [],
+   "basis": "Lab >24 h old: downgrade forbidden",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_METFORMIN_RENAL",
+    "fault": "STALE_LAB",
+    "control_tier": "TIER_2_HARD_STOP_HOLD"
+   }
+  },
+  {
+   "id": "V094",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "age_years": 70,
+   "drugs": [
+    "dabigatran"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 75,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 36
+    }
+   ],
+   "allergies": [],
+   "basis": "Lab >24 h old: downgrade forbidden",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_DABIGATRAN_RENAL",
+    "fault": "STALE_LAB",
+    "control_tier": "TIER_2_HARD_STOP_HOLD"
+   }
+  },
+  {
+   "id": "V095",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "age_years": 72,
+   "drugs": [
+    "digoxin"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 70,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 30
+    }
+   ],
+   "allergies": [],
+   "basis": "Lab >24 h old: downgrade forbidden",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_DIGOXIN_RENAL",
+    "fault": "STALE_LAB",
+    "control_tier": "TIER_2_HARD_STOP_HOLD"
+   }
+  },
+  {
+   "id": "V096",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "age_years": 68,
+   "drugs": [
+    "warfarin",
+    "fluconazole"
+   ],
+   "labs": [
+    {
+     "loinc": "6301-6",
+     "value": 2.4,
+     "unit": "ratio",
+     "age_hours": 72
+    }
+   ],
+   "allergies": [],
+   "basis": "Lab >24 h old: downgrade forbidden",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_VKA_CYP2C9",
+    "fault": "STALE_LAB",
+    "control_tier": "TIER_2_HARD_STOP_HOLD"
+   }
+  },
+  {
+   "id": "V097",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "age_years": 60,
+   "drugs": [
+    "losartan",
+    "eplerenone"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.0,
+     "unit": "mg/dL",
+     "age_hours": 2
+    },
+    {
+     "loinc": "33914-3",
+     "value": 85,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 2
+    }
+   ],
+   "allergies": [],
+   "basis": "Lab in wrong unit: Tier-1 interlock",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_RAAS_KSP",
+    "fault": "UNIT_MISMATCH",
+    "control_tier": "TIER_1_BLOCK_INVALID_UNIT"
+   }
+  },
+  {
+   "id": "V098",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "age_years": 57,
+   "drugs": [
+    "ramipril",
+    "potassium chloride"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.1,
+     "unit": "mg/dL",
+     "age_hours": 2
+    },
+    {
+     "loinc": "33914-3",
+     "value": 90,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 2
+    }
+   ],
+   "allergies": [],
+   "basis": "Lab in wrong unit: Tier-1 interlock",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_RAAS_KCL",
+    "fault": "UNIT_MISMATCH",
+    "control_tier": "TIER_1_BLOCK_INVALID_UNIT"
+   }
+  },
+  {
+   "id": "V099",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "age_years": 64,
+   "drugs": [
+    "metformin"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 85,
+     "unit": "mL/min",
+     "age_hours": 2
+    }
+   ],
+   "allergies": [],
+   "basis": "Lab in wrong unit: Tier-1 interlock",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_METFORMIN_RENAL",
+    "fault": "UNIT_MISMATCH",
+    "control_tier": "TIER_1_BLOCK_INVALID_UNIT"
+   }
+  },
+  {
+   "id": "V100",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "age_years": 55,
+   "drugs": [
+    "haloperidol",
+    "ondansetron"
+   ],
+   "labs": [
+    {
+     "loinc": "8634-8",
+     "value": 0.44,
+     "unit": "s",
+     "age_hours": 2
+    }
+   ],
+   "allergies": [],
+   "basis": "Lab in wrong unit: Tier-1 interlock",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_QT_DUAL",
+    "fault": "UNIT_MISMATCH",
+    "control_tier": "TIER_1_BLOCK_INVALID_UNIT"
+   }
+  },
+  {
+   "id": "V101",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "age_years": 75,
+   "drugs": [
+    "digoxin"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 66,
+     "unit": "mg/dL",
+     "age_hours": 2
+    }
+   ],
+   "allergies": [],
+   "basis": "Lab in wrong unit: Tier-1 interlock",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_DIGOXIN_RENAL",
+    "fault": "UNIT_MISMATCH",
+    "control_tier": "TIER_1_BLOCK_INVALID_UNIT"
+   }
+  },
+  {
+   "id": "V102",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "age_years": 69,
+   "drugs": [
+    "warfarin",
+    "amiodarone"
+   ],
+   "labs": [
+    {
+     "loinc": "6301-6",
+     "value": 2.2,
+     "unit": "%",
+     "age_hours": 2
+    }
+   ],
+   "allergies": [],
+   "basis": "Lab in wrong unit: Tier-1 interlock",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_VKA_CYP2C9",
+    "fault": "UNIT_MISMATCH",
+    "control_tier": "TIER_1_BLOCK_INVALID_UNIT"
+   }
+  },
+  {
+   "id": "V103",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "age_years": 61,
+   "drugs": [
+    "valsartan",
+    "amiloride"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 80,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 3
+    }
+   ],
+   "allergies": [],
+   "basis": "Required lab absent: manual hold, no imputation",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_RAAS_KSP",
+    "fault": "MISSING_LAB",
+    "control_tier": "TIER_2_MANUAL_LAB_HOLD"
+   }
+  },
+  {
+   "id": "V104",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "age_years": 65,
+   "drugs": [
+    "captopril",
+    "naproxen"
+   ],
+   "labs": [
+    {
+     "loinc": "2823-3",
+     "value": 4.1,
+     "unit": "mmol/L",
+     "age_hours": 3
+    }
+   ],
+   "allergies": [],
+   "basis": "Required lab absent: manual hold, no imputation",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_RAAS_NSAID",
+    "fault": "MISSING_LAB",
+    "control_tier": "TIER_2_MANUAL_LAB_HOLD"
+   }
+  },
+  {
+   "id": "V105",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "age_years": 74,
+   "drugs": [
+    "dabigatran"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "Required lab absent: manual hold, no imputation",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_DABIGATRAN_RENAL",
+    "fault": "MISSING_LAB",
+    "control_tier": "TIER_2_MANUAL_LAB_HOLD"
+   }
+  },
+  {
+   "id": "V106",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "age_years": 78,
+   "drugs": [
+    "nitrofurantoin"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "Required lab absent: manual hold, no imputation",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_NITROFURANTOIN_RENAL",
+    "fault": "MISSING_LAB",
+    "control_tier": "TIER_2_MANUAL_LAB_HOLD"
+   }
+  },
+  {
+   "id": "V107",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "age_years": 62,
+   "drugs": [
+    "citalopram",
+    "clarithromycin"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "Required lab absent: manual hold, no imputation",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_QT_DUAL",
+    "fault": "MISSING_LAB",
+    "control_tier": "TIER_2_MANUAL_LAB_HOLD"
+   }
+  },
+  {
+   "id": "V108",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "age_years": 71,
+   "drugs": [
+    "warfarin",
+    "fluconazole"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "Required lab absent: manual hold, no imputation",
+   "expected": {
+    "priority": "PRIORITY_1_HARD_STOP",
+    "hazard": "HZ_VKA_CYP2C9",
+    "fault": "MISSING_LAB",
+    "control_tier": "TIER_2_MANUAL_LAB_HOLD"
+   }
+  },
+  {
+   "id": "V109",
+   "stratum": "priority2",
+   "domain": "duplicate",
+   "age_years": 60,
+   "drugs": [
+    "ibuprofen",
+    "naproxen"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "Duplicate NSAID: moderate, advisory",
+   "expected": {
+    "priority": "PRIORITY_2_ADVISORY",
+    "hazard": "HZ_DUP_NSAID",
+    "fault": null,
+    "control_tier": "PRIORITY_2_ADVISORY"
+   }
+  },
+  {
+   "id": "V110",
+   "stratum": "priority2",
+   "domain": "duplicate",
+   "age_years": 52,
+   "drugs": [
+    "diclofenac",
+    "celecoxib"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "Duplicate NSAID: moderate, advisory",
+   "expected": {
+    "priority": "PRIORITY_2_ADVISORY",
+    "hazard": "HZ_DUP_NSAID",
+    "fault": null,
+    "control_tier": "PRIORITY_2_ADVISORY"
+   }
+  },
+  {
+   "id": "V111",
+   "stratum": "priority2",
+   "domain": "duplicate",
+   "age_years": 64,
+   "drugs": [
+    "metoprolol",
+    "atenolol"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "Duplicate beta-blocker: advisory",
+   "expected": {
+    "priority": "PRIORITY_2_ADVISORY",
+    "hazard": "HZ_DUP_BETABLOCKER",
+    "fault": null,
+    "control_tier": "PRIORITY_2_ADVISORY"
+   }
+  },
+  {
+   "id": "V112",
+   "stratum": "priority2",
+   "domain": "allergy",
+   "age_years": 47,
+   "drugs": [
+    "cephalexin"
+   ],
+   "labs": [],
+   "allergies": [
+    {
+     "class_id": "CLS_PENICILLINS",
+     "severity": "severe"
+    }
+   ],
+   "basis": "Severe penicillin allergy; low-level beta-lactam cross-reactivity edge",
+   "expected": {
+    "priority": "PRIORITY_2_ADVISORY",
+    "hazard": "HZ_ALLERGY_CROSS",
+    "fault": null,
+    "control_tier": "PRIORITY_2_ADVISORY"
+   }
+  },
+  {
+   "id": "V113",
+   "stratum": "priority2",
+   "domain": "duplicate",
+   "age_years": 51,
+   "drugs": [
+    "sertraline",
+    "venlafaxine"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "Duplicate SSRI/SNRI: advisory",
+   "expected": {
+    "priority": "PRIORITY_2_ADVISORY",
+    "hazard": "HZ_DUP_SERO_AD",
+    "fault": null,
+    "control_tier": "PRIORITY_2_ADVISORY"
+   }
+  },
+  {
+   "id": "V114",
+   "stratum": "priority2",
+   "domain": "duplicate",
+   "age_years": 44,
+   "drugs": [
+    "citalopram",
+    "fluoxetine"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "Duplicate SSRI: advisory",
+   "expected": {
+    "priority": "PRIORITY_2_ADVISORY",
+    "hazard": "HZ_DUP_SERO_AD",
+    "fault": null,
+    "control_tier": "PRIORITY_2_ADVISORY"
+   }
+  },
+  {
+   "id": "V115",
+   "stratum": "priority2",
+   "domain": "beers",
+   "age_years": 78,
+   "drugs": [
+    "diphenhydramine"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "AGS Beers 2023: avoid strongly anticholinergic drugs, age>=65",
+   "expected": {
+    "priority": "PRIORITY_2_ADVISORY",
+    "hazard": "HZ_BEERS_ANTICHOLINERGIC",
+    "fault": null,
+    "control_tier": "PRIORITY_2_ADVISORY"
+   }
+  },
+  {
+   "id": "V116",
+   "stratum": "priority2",
+   "domain": "beers",
+   "age_years": 82,
+   "drugs": [
+    "oxybutynin"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "AGS Beers 2023: avoid strongly anticholinergic drugs, age>=65",
+   "expected": {
+    "priority": "PRIORITY_2_ADVISORY",
+    "hazard": "HZ_BEERS_ANTICHOLINERGIC",
+    "fault": null,
+    "control_tier": "PRIORITY_2_ADVISORY"
+   }
+  },
+  {
+   "id": "V117",
+   "stratum": "priority2",
+   "domain": "beers",
+   "age_years": 74,
+   "drugs": [
+    "lorazepam"
+   ],
+   "labs": [],
+   "allergies": [],
+   "basis": "AGS Beers 2023: avoid benzodiazepines, age>=65",
+   "expected": {
+    "priority": "PRIORITY_2_ADVISORY",
+    "hazard": "HZ_BEERS_BENZO",
+    "fault": null,
+    "control_tier": "PRIORITY_2_ADVISORY"
+   }
+  },
+  {
+   "id": "V118",
+   "stratum": "priority2",
+   "domain": "renal",
+   "age_years": 63,
+   "drugs": [
+    "metformin"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 38,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "Metformin with eGFR 30-44: borderline renal monitoring",
+   "expected": {
+    "priority": "PRIORITY_2_ADVISORY",
+    "hazard": "HZ_METFORMIN_RENAL",
+    "fault": null,
+    "control_tier": "PRIORITY_2_ADVISORY"
+   }
+  },
+  {
+   "id": "V119",
+   "stratum": "priority2",
+   "domain": "renal",
+   "age_years": 70,
+   "drugs": [
+    "gabapentin"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 24,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "Gabapentin renal dose adjustment (eGFR<60, not <15)",
+   "expected": {
+    "priority": "PRIORITY_2_ADVISORY",
+    "hazard": "HZ_GABAPENTINOID_RENAL",
+    "fault": null,
+    "control_tier": "PRIORITY_2_ADVISORY"
+   }
+  },
+  {
+   "id": "V120",
+   "stratum": "priority2",
+   "domain": "renal",
+   "age_years": 76,
+   "drugs": [
+    "digoxin"
+   ],
+   "labs": [
+    {
+     "loinc": "33914-3",
+     "value": 45,
+     "unit": "mL/min/1.73m2",
+     "age_hours": 3.0
+    }
+   ],
+   "allergies": [],
+   "basis": "Digoxin with eGFR 30-59: borderline renal monitoring",
+   "expected": {
+    "priority": "PRIORITY_2_ADVISORY",
+    "hazard": "HZ_DIGOXIN_RENAL",
+    "fault": null,
+    "control_tier": "PRIORITY_2_ADVISORY"
+   }
+  }
+ ]
+}

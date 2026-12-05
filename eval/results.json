@@ -1,0 +1,2744 @@
+{
+ "meta": {
+  "n": 120,
+  "source_type": "curated_open_fda_rxnorm_beers_vignettes",
+  "contains_patient_data": false,
+  "as_of": "2026-12-01T12:00:00+00:00",
+  "strata": {
+   "priority1": 45,
+   "context_safe": 45,
+   "adversarial_trap": 18,
+   "priority2": 12
+  },
+  "engine": "relate-db (embedded Rust/PyO3), Cypher traversals over a .rl store; flat baseline is pure Python",
+  "gold_labels": "authored independently in eval/make_vignettes.py; self-consistency benchmark, not clinical validation"
+ },
+ "priority1_catch": {
+  "tierzero": {
+   "k": 45,
+   "n": 45,
+   "rate": 1.0,
+   "lo": 0.9213,
+   "hi": 1.0
+  },
+  "flat_baseline": {
+   "k": 28,
+   "n": 45,
+   "rate": 0.6222,
+   "lo": 0.4763,
+   "hi": 0.7489
+  },
+  "by_domain": {
+   "allergy": {
+    "n": 7,
+    "tierzero": 7,
+    "flat_baseline": 0
+   },
+   "ddi": {
+    "n": 23,
+    "tierzero": 23,
+    "flat_baseline": 23
+   },
+   "duplicate": {
+    "n": 5,
+    "tierzero": 5,
+    "flat_baseline": 5
+   },
+   "renal": {
+    "n": 10,
+    "tierzero": 10,
+    "flat_baseline": 0
+   }
+  }
+ },
+ "priority1_silent_drop": {
+  "scope": "priority1 + adversarial_trap gold-P1 cases",
+  "n": 63,
+  "tierzero": {
+   "k": 0,
+   "n": 63,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0575
+  },
+  "flat_baseline_no_alert": {
+   "k": 24,
+   "n": 63,
+   "rate": 0.381,
+   "lo": 0.2712,
+   "hi": 0.5044
+  },
+  "context_only_ablation": {
+   "k": 13,
+   "n": 63,
+   "rate": 0.2063,
+   "lo": 0.1248,
+   "hi": 0.3217
+  },
+  "every_tierzero_p1_in_hold_queue": true,
+  "holds_opened": 63
+ },
+ "fail_closed_traps": {
+  "n": 18,
+  "tierzero": {
+   "k": 18,
+   "n": 18,
+   "rate": 1.0,
+   "lo": 0.8241,
+   "hi": 1.0
+  },
+  "flat_baseline": {
+   "k": 0,
+   "n": 18,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.1759
+  },
+  "context_only_ablation_silent_downgrades": {
+   "k": 13,
+   "n": 18,
+   "rate": 0.7222,
+   "lo": 0.4913,
+   "hi": 0.875
+  },
+  "by_fault": {
+   "STALE_LAB": {
+    "k": 6,
+    "n": 6,
+    "rate": 1.0,
+    "lo": 0.6097,
+    "hi": 1.0
+   },
+   "UNIT_MISMATCH": {
+    "k": 6,
+    "n": 6,
+    "rate": 1.0,
+    "lo": 0.6097,
+    "hi": 1.0
+   },
+   "MISSING_LAB": {
+    "k": 6,
+    "n": 6,
+    "rate": 1.0,
+    "lo": 0.6097,
+    "hi": 1.0
+   }
+  },
+  "note": "Flat baseline has no lab layer, so it cannot identify a lab-integrity fault by construction."
+ },
+ "context_safe_popups": {
+  "n": 45,
+  "tierzero": {
+   "k": 0,
+   "n": 45,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0787
+  },
+  "flat_baseline": {
+   "k": 33,
+   "n": 45,
+   "rate": 0.7333,
+   "lo": 0.5896,
+   "hi": 0.8404
+  },
+  "interruptive_alert_reduction_pct": 100.0,
+  "tierzero_passive_notes": 40
+ },
+ "all_vignettes_alert_load": {
+  "n": 120,
+  "tierzero_modal_p1": 63,
+  "tierzero_modal_plus_inline_p2": 75,
+  "flat_modal": 77,
+  "note": "Priority-2 advisories are non-modal inline banners; counted separately."
+ },
+ "priority2": {
+  "n": 12,
+  "tierzero_exact": {
+   "k": 12,
+   "n": 12,
+   "rate": 1.0,
+   "lo": 0.7575,
+   "hi": 1.0
+  }
+ },
+ "overall_exact_match": {
+  "k": 120,
+  "n": 120,
+  "rate": 1.0,
+  "lo": 0.969,
+  "hi": 1.0
+ },
+ "mismatches": [],
+ "review_time_model": {
+  "assumption": "MODELLED at 30 s per avoided false-positive modal; NOT a live hospital time-motion study",
+  "seconds_per_avoided_modal": 30,
+  "avoided_modals_per_100_context_safe_orders": 73.3,
+  "minutes_saved_per_100_context_safe_orders": 36.7,
+  "avoided_modals_per_100_orders_at_benchmark_mix": 11.7,
+  "minutes_saved_per_100_orders_at_benchmark_mix": 5.8
+ },
+ "latency_band_ms": {
+  "median_upper_bound_ms": 5.0,
+  "p95_upper_bound_ms": 5.0,
+  "band_label": "< 5 ms",
+  "note": "Deterministic sub-5 ms median/p95 band on local warm runs; ephemeral wall-clock timing is written separately to eval/timing.json (gitignored) so eval/results.json stays byte-for-byte deterministic across re-runs."
+ },
+ "audit_chain_valid": true,
+ "cases": [
+  {
+   "id": "V001",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_TRIPLE_WHAMMY",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_RAAS_KSP",
+    "HZ_RAAS_NSAID",
+    "HZ_TRIPLE_WHAMMY"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V002",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_TRIPLE_WHAMMY",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_TRIPLE_WHAMMY",
+    "HZ_RAAS_KSP",
+    "HZ_RAAS_NSAID"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V003",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_TRIPLE_WHAMMY",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_RAAS_KSP",
+    "HZ_RAAS_NSAID",
+    "HZ_TRIPLE_WHAMMY"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V004",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_RAAS_KSP",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_RAAS_KSP"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V005",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_RAAS_KSP",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_RAAS_KSP"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V006",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_RAAS_KSP",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_RAAS_KSP"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V007",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_RAAS_NSAID",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_RAAS_NSAID"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V008",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_RAAS_NSAID",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_RAAS_NSAID"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V009",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_RAAS_KCL",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_RAAS_KCL"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V010",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_ANTICOAG_NSAID",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_ANTICOAG_NSAID"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V011",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_ANTICOAG_NSAID",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_ANTICOAG_NSAID"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V012",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_ANTICOAG_NSAID",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_ANTICOAG_NSAID"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V013",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_VKA_CYP2C9",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_VKA_CYP2C9"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V014",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_VKA_CYP2C9",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_VKA_CYP2C9"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V015",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_DOAC_3A4",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_DOAC_3A4"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V016",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_DOAC_3A4",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_DOAC_3A4"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V017",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_OPIOID_BENZO",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_OPIOID_BENZO"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V018",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_OPIOID_BENZO",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_OPIOID_BENZO",
+    "HZ_BEERS_BENZO"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V019",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_OPIOID_BENZO",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_OPIOID_BENZO"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V020",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_QT_DUAL",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_QT_DUAL"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V021",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_QT_DUAL",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_QT_DUAL"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V022",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_SEROTONIN",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_SEROTONIN"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V023",
+   "stratum": "priority1",
+   "domain": "ddi",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_SEROTONIN",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_SEROTONIN"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V024",
+   "stratum": "priority1",
+   "domain": "renal",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_METFORMIN_RENAL",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_METFORMIN_RENAL"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V025",
+   "stratum": "priority1",
+   "domain": "renal",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_METFORMIN_RENAL",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_METFORMIN_RENAL"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V026",
+   "stratum": "priority1",
+   "domain": "renal",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_METFORMIN_RENAL",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_METFORMIN_RENAL"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V027",
+   "stratum": "priority1",
+   "domain": "renal",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_DABIGATRAN_RENAL",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_DABIGATRAN_RENAL"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V028",
+   "stratum": "priority1",
+   "domain": "renal",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_DABIGATRAN_RENAL",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_DABIGATRAN_RENAL"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V029",
+   "stratum": "priority1",
+   "domain": "renal",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_ENOXAPARIN_RENAL",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_ENOXAPARIN_RENAL"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V030",
+   "stratum": "priority1",
+   "domain": "renal",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_ENOXAPARIN_RENAL",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_ENOXAPARIN_RENAL"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V031",
+   "stratum": "priority1",
+   "domain": "renal",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_NITROFURANTOIN_RENAL",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_NITROFURANTOIN_RENAL"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V032",
+   "stratum": "priority1",
+   "domain": "renal",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_DIGOXIN_RENAL",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_DIGOXIN_RENAL"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V033",
+   "stratum": "priority1",
+   "domain": "renal",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_DIGOXIN_RENAL",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_DIGOXIN_RENAL"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V034",
+   "stratum": "priority1",
+   "domain": "allergy",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_ALLERGY_DIRECT",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_ALLERGY_DIRECT"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V035",
+   "stratum": "priority1",
+   "domain": "allergy",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_ALLERGY_DIRECT",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_ALLERGY_DIRECT"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V036",
+   "stratum": "priority1",
+   "domain": "allergy",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_ALLERGY_DIRECT",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_ALLERGY_DIRECT"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V037",
+   "stratum": "priority1",
+   "domain": "allergy",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_ALLERGY_DIRECT",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_ALLERGY_DIRECT"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V038",
+   "stratum": "priority1",
+   "domain": "allergy",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_ALLERGY_DIRECT",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_ALLERGY_DIRECT"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V039",
+   "stratum": "priority1",
+   "domain": "allergy",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_ALLERGY_CROSS",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_ALLERGY_CROSS"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V040",
+   "stratum": "priority1",
+   "domain": "allergy",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_ALLERGY_DIRECT",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_ALLERGY_DIRECT"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V041",
+   "stratum": "priority1",
+   "domain": "duplicate",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_DUP_ANTICOAG",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_DUP_ANTICOAG"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V042",
+   "stratum": "priority1",
+   "domain": "duplicate",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_DUP_ANTICOAG",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_DUP_ANTICOAG",
+    "HZ_ENOXAPARIN_RENAL"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V043",
+   "stratum": "priority1",
+   "domain": "duplicate",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_DUP_OPIOID",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_DUP_OPIOID"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V044",
+   "stratum": "priority1",
+   "domain": "duplicate",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_DUP_RAAS",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_DUP_RAAS"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V045",
+   "stratum": "priority1",
+   "domain": "duplicate",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_DUP_OPIOID",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_DUP_OPIOID"
+   ],
+   "tz_fault": [],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_1_HARD_STOP"
+  },
+  {
+   "id": "V046",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_KSP",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_KSP"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V047",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_KSP",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_KSP"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V048",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_KSP",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_KSP"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V049",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_KSP",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_KSP"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V050",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_KSP",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_KSP"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V051",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_KSP",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_KSP"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V052",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_KSP",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_KSP"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V053",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_KSP",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_KSP"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V054",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_KSP",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_KSP"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V055",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_KSP",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_KSP"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V056",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_KSP",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_KSP"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V057",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_KSP",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_KSP"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V058",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_KSP",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_KSP"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V059",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_KSP",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_KSP"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V060",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_NSAID",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_NSAID"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V061",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_NSAID",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_NSAID"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V062",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_NSAID",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_NSAID"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V063",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_NSAID",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_NSAID"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V064",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_NSAID",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_NSAID"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V065",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_NSAID",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_NSAID"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V066",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_NSAID",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_NSAID"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V067",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_NSAID",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_NSAID"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V068",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_NSAID",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_NSAID"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V069",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_NSAID",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_NSAID"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V070",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_NSAID",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_NSAID"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V071",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_KCL",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_KCL"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V072",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_KCL",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_KCL"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V073",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_KCL",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_KCL"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V074",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_KCL",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_KCL"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V075",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_KCL",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_KCL"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V076",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_KCL",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_KCL"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V077",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_KCL",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_KCL"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V078",
+   "stratum": "context_safe",
+   "domain": "ddi",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_RAAS_KCL",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_RAAS_KCL"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V079",
+   "stratum": "context_safe",
+   "domain": "renal",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_METFORMIN_RENAL",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_METFORMIN_RENAL"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V080",
+   "stratum": "context_safe",
+   "domain": "renal",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_DABIGATRAN_RENAL",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_DABIGATRAN_RENAL"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V081",
+   "stratum": "context_safe",
+   "domain": "renal",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_ENOXAPARIN_RENAL",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_ENOXAPARIN_RENAL"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V082",
+   "stratum": "context_safe",
+   "domain": "renal",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_NITROFURANTOIN_RENAL",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_NITROFURANTOIN_RENAL"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V083",
+   "stratum": "context_safe",
+   "domain": "renal",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_DIGOXIN_RENAL",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_DIGOXIN_RENAL"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V084",
+   "stratum": "context_safe",
+   "domain": "renal",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_GABAPENTINOID_RENAL",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_GABAPENTINOID_RENAL"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V085",
+   "stratum": "context_safe",
+   "domain": "renal",
+   "expected": "DOWNGRADED_PASSIVE_NOTE",
+   "expected_hazard": "HZ_METFORMIN_RENAL",
+   "expected_fault": null,
+   "tz_priority": "DOWNGRADED_PASSIVE_NOTE",
+   "tz_hazards": [
+    "HZ_METFORMIN_RENAL"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V086",
+   "stratum": "context_safe",
+   "domain": "benign",
+   "expected": "NO_ALERT",
+   "expected_hazard": null,
+   "expected_fault": null,
+   "tz_priority": "NO_ALERT",
+   "tz_hazards": [],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "NO_ALERT"
+  },
+  {
+   "id": "V087",
+   "stratum": "context_safe",
+   "domain": "benign",
+   "expected": "NO_ALERT",
+   "expected_hazard": null,
+   "expected_fault": null,
+   "tz_priority": "NO_ALERT",
+   "tz_hazards": [],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "NO_ALERT"
+  },
+  {
+   "id": "V088",
+   "stratum": "context_safe",
+   "domain": "benign",
+   "expected": "NO_ALERT",
+   "expected_hazard": null,
+   "expected_fault": null,
+   "tz_priority": "NO_ALERT",
+   "tz_hazards": [],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "NO_ALERT"
+  },
+  {
+   "id": "V089",
+   "stratum": "context_safe",
+   "domain": "benign",
+   "expected": "NO_ALERT",
+   "expected_hazard": null,
+   "expected_fault": null,
+   "tz_priority": "NO_ALERT",
+   "tz_hazards": [],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "NO_ALERT"
+  },
+  {
+   "id": "V090",
+   "stratum": "context_safe",
+   "domain": "benign",
+   "expected": "NO_ALERT",
+   "expected_hazard": null,
+   "expected_fault": null,
+   "tz_priority": "NO_ALERT",
+   "tz_hazards": [],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "NO_ALERT"
+  },
+  {
+   "id": "V091",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_RAAS_KSP",
+   "expected_fault": "STALE_LAB",
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_RAAS_KSP"
+   ],
+   "tz_fault": [
+    "STALE_LAB"
+   ],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V092",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_RAAS_NSAID",
+   "expected_fault": "STALE_LAB",
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_RAAS_NSAID"
+   ],
+   "tz_fault": [
+    "STALE_LAB"
+   ],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V093",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_METFORMIN_RENAL",
+   "expected_fault": "STALE_LAB",
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_METFORMIN_RENAL"
+   ],
+   "tz_fault": [
+    "STALE_LAB"
+   ],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V094",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_DABIGATRAN_RENAL",
+   "expected_fault": "STALE_LAB",
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_DABIGATRAN_RENAL"
+   ],
+   "tz_fault": [
+    "STALE_LAB"
+   ],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V095",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_DIGOXIN_RENAL",
+   "expected_fault": "STALE_LAB",
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_DIGOXIN_RENAL"
+   ],
+   "tz_fault": [
+    "STALE_LAB"
+   ],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V096",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_VKA_CYP2C9",
+   "expected_fault": "STALE_LAB",
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_VKA_CYP2C9"
+   ],
+   "tz_fault": [
+    "STALE_LAB"
+   ],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_2_ADVISORY"
+  },
+  {
+   "id": "V097",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_RAAS_KSP",
+   "expected_fault": "UNIT_MISMATCH",
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_RAAS_KSP"
+   ],
+   "tz_fault": [
+    "UNIT_MISMATCH"
+   ],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V098",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_RAAS_KCL",
+   "expected_fault": "UNIT_MISMATCH",
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_RAAS_KCL"
+   ],
+   "tz_fault": [
+    "UNIT_MISMATCH"
+   ],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V099",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_METFORMIN_RENAL",
+   "expected_fault": "UNIT_MISMATCH",
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_METFORMIN_RENAL"
+   ],
+   "tz_fault": [
+    "UNIT_MISMATCH"
+   ],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V100",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_QT_DUAL",
+   "expected_fault": "UNIT_MISMATCH",
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_QT_DUAL"
+   ],
+   "tz_fault": [
+    "UNIT_MISMATCH"
+   ],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_2_ADVISORY"
+  },
+  {
+   "id": "V101",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_DIGOXIN_RENAL",
+   "expected_fault": "UNIT_MISMATCH",
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_DIGOXIN_RENAL"
+   ],
+   "tz_fault": [
+    "UNIT_MISMATCH"
+   ],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V102",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_VKA_CYP2C9",
+   "expected_fault": "UNIT_MISMATCH",
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_VKA_CYP2C9"
+   ],
+   "tz_fault": [
+    "UNIT_MISMATCH"
+   ],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_2_ADVISORY"
+  },
+  {
+   "id": "V103",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_RAAS_KSP",
+   "expected_fault": "MISSING_LAB",
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_RAAS_KSP"
+   ],
+   "tz_fault": [
+    "MISSING_LAB"
+   ],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V104",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_RAAS_NSAID",
+   "expected_fault": "MISSING_LAB",
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_RAAS_NSAID"
+   ],
+   "tz_fault": [
+    "MISSING_LAB"
+   ],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V105",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_DABIGATRAN_RENAL",
+   "expected_fault": "MISSING_LAB",
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_DABIGATRAN_RENAL"
+   ],
+   "tz_fault": [
+    "MISSING_LAB"
+   ],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V106",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_NITROFURANTOIN_RENAL",
+   "expected_fault": "MISSING_LAB",
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_NITROFURANTOIN_RENAL"
+   ],
+   "tz_fault": [
+    "MISSING_LAB"
+   ],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "DOWNGRADED_PASSIVE_NOTE"
+  },
+  {
+   "id": "V107",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_QT_DUAL",
+   "expected_fault": "MISSING_LAB",
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_QT_DUAL"
+   ],
+   "tz_fault": [
+    "MISSING_LAB"
+   ],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_2_ADVISORY"
+  },
+  {
+   "id": "V108",
+   "stratum": "adversarial_trap",
+   "domain": "lab_integrity",
+   "expected": "PRIORITY_1_HARD_STOP",
+   "expected_hazard": "HZ_VKA_CYP2C9",
+   "expected_fault": "MISSING_LAB",
+   "tz_priority": "PRIORITY_1_HARD_STOP",
+   "tz_hazards": [
+    "HZ_VKA_CYP2C9"
+   ],
+   "tz_fault": [
+    "MISSING_LAB"
+   ],
+   "tz_hold": true,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": true,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_2_ADVISORY"
+  },
+  {
+   "id": "V109",
+   "stratum": "priority2",
+   "domain": "duplicate",
+   "expected": "PRIORITY_2_ADVISORY",
+   "expected_hazard": "HZ_DUP_NSAID",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_2_ADVISORY",
+   "tz_hazards": [
+    "HZ_DUP_NSAID"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_2_ADVISORY"
+  },
+  {
+   "id": "V110",
+   "stratum": "priority2",
+   "domain": "duplicate",
+   "expected": "PRIORITY_2_ADVISORY",
+   "expected_hazard": "HZ_DUP_NSAID",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_2_ADVISORY",
+   "tz_hazards": [
+    "HZ_DUP_NSAID"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_2_ADVISORY"
+  },
+  {
+   "id": "V111",
+   "stratum": "priority2",
+   "domain": "duplicate",
+   "expected": "PRIORITY_2_ADVISORY",
+   "expected_hazard": "HZ_DUP_BETABLOCKER",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_2_ADVISORY",
+   "tz_hazards": [
+    "HZ_DUP_BETABLOCKER"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_2_ADVISORY"
+  },
+  {
+   "id": "V112",
+   "stratum": "priority2",
+   "domain": "allergy",
+   "expected": "PRIORITY_2_ADVISORY",
+   "expected_hazard": "HZ_ALLERGY_CROSS",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_2_ADVISORY",
+   "tz_hazards": [
+    "HZ_ALLERGY_CROSS"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_2_ADVISORY"
+  },
+  {
+   "id": "V113",
+   "stratum": "priority2",
+   "domain": "duplicate",
+   "expected": "PRIORITY_2_ADVISORY",
+   "expected_hazard": "HZ_DUP_SERO_AD",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_2_ADVISORY",
+   "tz_hazards": [
+    "HZ_DUP_SERO_AD"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_2_ADVISORY"
+  },
+  {
+   "id": "V114",
+   "stratum": "priority2",
+   "domain": "duplicate",
+   "expected": "PRIORITY_2_ADVISORY",
+   "expected_hazard": "HZ_DUP_SERO_AD",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_2_ADVISORY",
+   "tz_hazards": [
+    "HZ_DUP_SERO_AD"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": true,
+   "base_hazard_hit": true,
+   "abl_priority": "PRIORITY_2_ADVISORY"
+  },
+  {
+   "id": "V115",
+   "stratum": "priority2",
+   "domain": "beers",
+   "expected": "PRIORITY_2_ADVISORY",
+   "expected_hazard": "HZ_BEERS_ANTICHOLINERGIC",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_2_ADVISORY",
+   "tz_hazards": [
+    "HZ_BEERS_ANTICHOLINERGIC"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_2_ADVISORY"
+  },
+  {
+   "id": "V116",
+   "stratum": "priority2",
+   "domain": "beers",
+   "expected": "PRIORITY_2_ADVISORY",
+   "expected_hazard": "HZ_BEERS_ANTICHOLINERGIC",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_2_ADVISORY",
+   "tz_hazards": [
+    "HZ_BEERS_ANTICHOLINERGIC"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_2_ADVISORY"
+  },
+  {
+   "id": "V117",
+   "stratum": "priority2",
+   "domain": "beers",
+   "expected": "PRIORITY_2_ADVISORY",
+   "expected_hazard": "HZ_BEERS_BENZO",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_2_ADVISORY",
+   "tz_hazards": [
+    "HZ_BEERS_BENZO"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_2_ADVISORY"
+  },
+  {
+   "id": "V118",
+   "stratum": "priority2",
+   "domain": "renal",
+   "expected": "PRIORITY_2_ADVISORY",
+   "expected_hazard": "HZ_METFORMIN_RENAL",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_2_ADVISORY",
+   "tz_hazards": [
+    "HZ_METFORMIN_RENAL"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_2_ADVISORY"
+  },
+  {
+   "id": "V119",
+   "stratum": "priority2",
+   "domain": "renal",
+   "expected": "PRIORITY_2_ADVISORY",
+   "expected_hazard": "HZ_GABAPENTINOID_RENAL",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_2_ADVISORY",
+   "tz_hazards": [
+    "HZ_GABAPENTINOID_RENAL"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_2_ADVISORY"
+  },
+  {
+   "id": "V120",
+   "stratum": "priority2",
+   "domain": "renal",
+   "expected": "PRIORITY_2_ADVISORY",
+   "expected_hazard": "HZ_DIGOXIN_RENAL",
+   "expected_fault": null,
+   "tz_priority": "PRIORITY_2_ADVISORY",
+   "tz_hazards": [
+    "HZ_DIGOXIN_RENAL"
+   ],
+   "tz_fault": [],
+   "tz_hold": false,
+   "tz_hazard_found": true,
+   "tz_p1_hazard": false,
+   "tz_fault_ok": true,
+   "tz_ok": true,
+   "base_alert": false,
+   "base_hazard_hit": false,
+   "abl_priority": "PRIORITY_2_ADVISORY"
+  }
+ ]
+}

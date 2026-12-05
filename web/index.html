@@ -1,0 +1,1325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>TierZero CDS — Relate by Neo4j Medication Safety Graph</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4f9;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #d8e1ec;
+      --brand: #0b57d0;
+      --brand-dark: #083b92;
+      --p1: #b91c1c;
+      --p1-bg: #fef2f2;
+      --p1-border: #fecaca;
+      --p2: #b45309;
+      --p2-bg: #fffbeb;
+      --p2-border: #fde68a;
+      --ok: #047857;
+      --ok-bg: #ecfdf5;
+      --ok-border: #a7f3d0;
+      --code-bg: #0f172a;
+      --code-ink: #e2e8f0;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 18px 20px 44px; }
+    header.hero {
+      background: linear-gradient(135deg, #0b1b36 0%, #102a52 60%, #0e3b68 100%);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .meta-pill {
+      font-size: 12px;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 2.5vw, 28px);
+      line-height: 1.22;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+    .stake {
+      margin: 0 0 16px;
+      font-size: 15px;
+      color: #e2e8f0;
+      max-width: 980px;
+    }
+    .stake strong { color: #ffffff; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 10px;
+    }
+    .kpi {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+    .kpi .num {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+    .kpi .num.good { color: #6ee7b7; }
+    .kpi .lbl {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 3px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 750;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sub { font-size: 12.5px; color: var(--muted); font-weight: 400; }
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+    }
+    .sc-btn {
+      text-align: left;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 11px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: inherit;
+    }
+    .sc-btn:hover { border-color: var(--brand); background: #eff6ff; }
+    .sc-btn.active {
+      border-color: var(--brand);
+      background: #e8f1ff;
+      box-shadow: 0 0 0 2px rgba(11, 87, 208, 0.15);
+    }
+    .sc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .sc-id { font-size: 11px; font-weight: 800; color: var(--brand-dark); text-transform: uppercase; }
+    .sc-title { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+    .sc-drugs { font-size: 11.5px; color: var(--muted); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge.p1 { background: var(--p1-bg); color: var(--p1); border-color: var(--p1-border); }
+    .badge.p2 { background: var(--p2-bg); color: var(--p2); border-color: var(--p2-border); }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+    .badge.neutral { background: #e2e8f0; color: #334155; }
+    .chaos-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-top: 12px;
+    }
+    .chaos-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #9a3412;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-right: 4px;
+    }
+    .fault-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 650;
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid #fdba74;
+      background: #ffffff;
+      color: #7c2d12;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .fault-btn:hover { background: #ffedd5; }
+    .fault-btn.active { background: #c2410c; color: #ffffff; border-color: #9a3412; }
+    .fault-btn.clean.active { background: var(--ok); color: #ffffff; border-color: #065f46; }
+    .fault-note { font-size: 12px; color: #9a3412; margin-left: auto; }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 14px;
+    }
+    @media (max-width: 920px) { .two-col { grid-template-columns: 1fr; } }
+    .verdict-box {
+      border-radius: 9px;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .verdict-box.p1 { background: var(--p1-bg); border-color: var(--p1-border); }
+    .verdict-box.p2 { background: var(--p2-bg); border-color: var(--p2-border); }
+    .verdict-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .verdict-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 4px 0 6px;
+    }
+    .metrics-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0;
+    }
+    .chip {
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .hazard-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .hz-tab {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 650;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .hz-tab.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .patient-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+    }
+    .graph-shell {
+      background: #0b1220;
+      border-radius: 10px;
+      padding: 12px;
+      color: #e2e8f0;
+      overflow-x: auto;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    svg#graph-svg {
+      width: 100%;
+      min-width: 820px;
+      height: 380px;
+      display: block;
+    }
+    .node-group { cursor: pointer; }
+    .node-group rect { transition: stroke-width 0.12s ease, filter 0.12s ease; }
+    .node-group:hover rect { filter: brightness(1.15); stroke-width: 2.4px; }
+    .inspector {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 900px) { .inspector { grid-template-columns: 1fr; } }
+    pre.code {
+      margin: 0;
+      background: #111c33;
+      border: 1px solid #243554;
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .hitl-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 900px) { .hitl-grid { grid-template-columns: 1fr; } }
+    .field { margin-bottom: 9px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--muted); }
+    .field input, .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-danger { background: var(--p1); color: #ffffff; }
+    .btn-primary { background: var(--brand); color: #ffffff; }
+    .btn-outline { background: #ffffff; color: var(--ink); border-color: var(--border); }
+    .btn-warn { background: #fffbeb; color: #92400e; border-color: #fcd34d; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .gate-msg {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      display: none;
+    }
+    .gate-msg.err { display: block; background: var(--p1-bg); color: var(--p1); border: 1px solid var(--p1-border); }
+    .gate-msg.ok { display: block; background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .audit-list {
+      max-height: 245px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .audit-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brand);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 12px;
+      background: var(--surface-alt);
+    }
+    .audit-item.undo { border-left-color: var(--p2); background: #fffbeb; }
+    .audit-item.reject { border-left-color: var(--p1); background: #fef2f2; }
+    .hash-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      word-break: break-all;
+      margin-top: 3px;
+    }
+    table.bench {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    table.bench th, table.bench td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    table.bench th { background: var(--surface-alt); font-size: 12px; color: var(--muted); }
+    ul.limits { margin: 8px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--muted); }
+    ul.limits li { margin-bottom: 4px; }
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .store-fact {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .store-k { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; color: var(--brand-dark); }
+    .store-v { font-size: 14px; font-weight: 700; margin: 3px 0 4px; }
+    .store-d { font-size: 12.5px; color: var(--muted); }
+    .cy-details { margin-bottom: 10px; font-size: 12.5px; }
+    .cy-details summary { cursor: pointer; font-weight: 700; color: var(--brand-dark); padding: 4px 0; }
+    .cy-item { margin-top: 8px; }
+    .cy-name { font-size: 11.5px; font-weight: 800; color: var(--muted); margin-bottom: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .cmd-list { display: flex; flex-direction: column; gap: 6px; }
+    .cmd-row {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      min-width: 0;
+    }
+    .cmd-row .cmd-what { font-size: 12px; color: var(--muted); width: 210px; flex: 0 0 210px; align-self: center; }
+    .cmd-row code.cmd {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .copy-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 0 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+    .copy-btn.done { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+    @media (max-width: 720px) {
+      .cmd-row { flex-wrap: wrap; }
+      .cmd-row .cmd-what { width: 100%; flex-basis: 100%; }
+    }
+    footer { font-size: 12px; color: var(--muted); text-align: center; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="brand-pill">TierZero CDS &bull; Embedded Relate by Neo4j</span>
+        <span class="meta-pill" id="store-meta">Loading store/tierzero.rl metadata...</span>
+      </div>
+      <h1>Graph-governed medication safety: silence alert fatigue without silently dropping a Priority-1 hazard</h1>
+      <p class="stake">
+        <strong>Buyer &amp; stake:</strong> An on-call clinical pharmacist loses a modelled
+        <strong id="stake-mins">36.7 min / 100 context-safe orders</strong> clearing low-value duplicate and context-false pop-ups
+        (over 90% of CDSS alerts are overridden, <em>PMID:38899788</em>), while risking missed life-threatening contraindications.
+        Every verdict below comes directly from Cypher traversals over our persistent <strong>Relate by Neo4j</strong> graph (<code>store/tierzero.rl</code>).
+      </p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+    </header>
+
+    <section class="card">
+      <h2>
+        <span>1. Choose a Ward Scenario &amp; Try to Break the Safety Gate (30-Second Judge Flow)</span>
+        <span class="sub">Zero login &bull; Zero API keys &bull; Real outputs exported from <code>store/tierzero.rl</code></span>
+      </h2>
+      <div class="scenario-grid" id="scenario-grid"></div>
+      <div class="chaos-bar">
+        <span class="chaos-label">Break My Ward (Fault Injection):</span>
+        <button class="fault-btn clean" data-fault="clean">Clean Order</button>
+        <button class="fault-btn" data-fault="stale">Inject Stale Lab (31h &gt; 24h)</button>
+        <button class="fault-btn" data-fault="unit">Inject Unit Mismatch (mg/dL)</button>
+        <button class="fault-btn" data-fault="missing">Drop Required Lab (null)</button>
+        <span class="fault-note" id="fault-note"></span>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <h2>
+          <span>2. TierZero CDS Verdict (Relate Cypher + ISO 14971)</span>
+          <span id="tz-priority-badge"></span>
+        </h2>
+        <div class="patient-strip" id="patient-strip"></div>
+        <div class="hazard-tabs" id="hazard-tabs"></div>
+        <div id="tz-verdict-body"></div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>Flat Pairwise Rule Baseline</span>
+          <span id="flat-priority-badge"></span>
+        </h2>
+        <div id="flat-verdict-body"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>3. Relate Graph Traversal Explorer &amp; Exact Cypher Query</span>
+        <span class="sub">Click any node in the graph to inspect its Relate properties</span>
+      </h2>
+      <div class="graph-shell">
+        <div class="legend">
+          <span class="leg-item"><span class="dot" style="background:#38bdf8"></span>Patient / Visit</span>
+          <span class="leg-item"><span class="dot" style="background:#818cf8"></span>Drug (RxNorm)</span>
+          <span class="leg-item"><span class="dot" style="background:#a78bfa"></span>DrugClass (IS_A)</span>
+          <span class="leg-item"><span class="dot" style="background:#f59e0b"></span>Lab / Allergy</span>
+          <span class="leg-item"><span class="dot" style="background:#ef4444"></span>Hazard / Situation / Harm</span>
+          <span class="leg-item"><span class="dot" style="background:#10b981"></span>ControlMeasure</span>
+        </div>
+        <svg id="graph-svg" viewBox="0 0 1240 380" role="img" aria-label="Relate graph traversal path"></svg>
+        <div class="inspector">
+          <div>
+            <div style="font-size:11.5px;color:#94a3b8;margin-bottom:5px;font-weight:700;">EXECUTED RELATE CYPHER QUERY</div>
+            <pre class="code" id="cypher-box"></pre>
+          </div>
+          <div>
+            <div style="font-size:11.5px;color:#94a3b8;margin-bottom:5px;font-weight:700;">SELECTED GRAPH NODE PROPERTIES</div>
+            <pre class="code" id="node-box">Click any node above to inspect its Relate properties.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>4. Human-in-the-Loop Pharmacist Override Gate &amp; Append-Only Audit Trail</span>
+        <span id="hold-status-badge"></span>
+      </h2>
+      <div class="hitl-grid">
+        <div>
+          <div id="hitl-banner" style="font-size:13px;margin-bottom:10px;"></div>
+          <div class="field">
+            <label for="rph-id">Pharmacist ID (required)</label>
+            <input id="rph-id" type="text" value="RPh-402" />
+          </div>
+          <div class="field">
+            <label for="rph-rationale">Clinical Override / Rejection Rationale (min 12 chars)</label>
+            <textarea id="rph-rationale" rows="2" placeholder="Document clinical justification, alternative order, or monitoring plan..."></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-danger" id="btn-break-gate">Attempt Unauthorized Override (Blank Rationale)</button>
+            <button class="btn btn-outline" id="btn-fill-sample">Fill Sample Clinical Rationale</button>
+            <button class="btn btn-primary" id="btn-approve">Approve Override</button>
+            <button class="btn btn-warn" id="btn-reject">Reject Order</button>
+            <button class="btn btn-outline" id="btn-undo">Undo Last Decision</button>
+          </div>
+          <div id="gate-msg" class="gate-msg"></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:13px;">Append-Only SHA-256 Hash-Chained Audit Log</strong>
+            <span class="badge ok" id="chain-badge">Chain Valid (Genesis)</span>
+          </div>
+          <div class="audit-list" id="audit-list">
+            <div style="font-size:12.5px;color:var(--muted);">No pharmacist decisions recorded yet for this session. Trigger a Priority-1 hold or fault injection and test the override gate.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="relate-store">
+      <h2>
+        <span>Relate Persistent Store &amp; CLI Verification</span>
+        <span class="sub">Same graph, opened from your terminal &bull; no server, no API keys</span>
+      </h2>
+      <div class="store-grid">
+        <div class="store-fact">
+          <div class="store-k">Single-file mode</div>
+          <div class="store-v"><code>store/tierzero.rl</code></div>
+          <div class="store-d" id="store-fact-counts">Embedded Relate store, opened with <code>read_only=True</code> by <code>tierzero inspect</code>: the committed file stays byte-identical.</div>
+        </div>
+        <div class="store-fact">
+          <div class="store-k">Markdown vault</div>
+          <div class="store-v"><code>store/vault/</code></div>
+          <div class="store-d"><strong id="store-fact-vault">321</strong> <code>[[wikilink]]</code> notes exported from the store by Cypher, one per graph node.</div>
+        </div>
+        <div class="store-fact">
+          <div class="store-k">Relate Cypher queries</div>
+          <div class="store-v"><code>[:IS_A*1..4]</code></div>
+          <div class="store-d">6 queries drive every verdict: hazard roles, duplicate therapy, direct &amp; cross allergy, ISO 14971 situation/harm, and control lookup.</div>
+        </div>
+      </div>
+      <details class="cy-details">
+        <summary>Show all 6 Cypher queries (verbatim from <code>src/tierzero/graph_store.py</code>)</summary>
+        <div id="cy-list"></div>
+      </details>
+      <div class="cmd-list" id="cmd-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>5. Deterministic Rule-Coverage &amp; Failure-Mode Test Harness (n = 120 Curated Open FDA/RxNorm/Beers Vignettes — No Patient Data, Not Clinical Validation)</span>
+        <span class="sub">Reproduce offline: <code>python3 eval/run_benchmark.py</code></span>
+      </h2>
+      <table class="bench" id="bench-table"></table>
+      <ul class="limits">
+        <li><strong>Curated test vignettes only:</strong> <code>eval/vignettes.json</code> is aligned to open FDA labels, RxNorm classes, LOINC thresholds and the AGS Beers Criteria; zero live hospital or patient-identifying data.</li>
+        <li><strong>Research and educational prototype:</strong> Not cleared as a medical device under EU MDR or FDA rules.</li>
+        <li><strong>Not clinical validation:</strong> The harness checks rule coverage and failure handling against independently authored gold labels — not clinical validation, retrospective EHR evaluation or prospective outcomes.</li>
+        <li><strong>Illustrative parameters:</strong> ISO 14971 P1/P2 weights, SFMEA scores and the 30 s/modal time saving (36.7 min / 100 context-safe orders) are illustrative modelled parameters, not epidemiological or time-motion measurements.</li>
+        <li><strong>Scoped pharmacology:</strong> Covers 69 drugs, 57 classes and 30 high-severity hazards across DDI, renal, allergy and duplicate therapy, not a full drug compendium.</li>
+      </ul>
+    </section>
+
+    <footer>
+      TierZero CDS &bull; Built on embedded Relate by Neo4j (<code>relate-db &gt;= 1.4.0</code>) &bull; Apache-2.0 License
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      const DATA = window.TIERZERO;
+      if (!DATA) {
+        document.body.innerHTML = "<div style='padding:24px;font-family:sans-serif'>Error: <code>web/data.js</code> did not load. Run <code>python3 -m tierzero.cli export-web</code>.</div>";
+        return;
+      }
+
+      // Pure-JS SHA-256 so the append-only audit chain works identically on file:// and https://
+      // (crypto.subtle is unavailable on file://). Input is UTF-8 encoded first, so non-ASCII text
+      // (≥, µmol/L, —, accented names) hashes byte-for-byte like Python hashlib.sha256(raw.encode("utf-8")).
+      function sha256(str) {
+        const rightRotate = (value, amount) => (value >>> amount) | (value << (32 - amount));
+        const mathPow = Math.pow, maxWord = mathPow(2, 32);
+        const bytes = Array.from(new TextEncoder().encode(String(str)));
+        const bitLength = bytes.length * 8;
+        let result = "", words = [];
+        let hash = sha256.h || [], k = sha256.k || [], primeCounter = k.length, isComposite = {};
+        for (let candidate = 2; primeCounter < 64; candidate++) {
+          if (!isComposite[candidate]) {
+            for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+            hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+            k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+          }
+        }
+        sha256.h = hash; sha256.k = k;
+        hash = hash.slice(0);
+        bytes.push(0x80);
+        while (bytes.length % 64 - 56) bytes.push(0);
+        for (let i = 0; i < bytes.length; i++) {
+          words[i >> 2] |= bytes[i] << ((3 - (i % 4)) * 8);
+        }
+        words[words.length] = ((bitLength / maxWord) | 0);
+        words[words.length] = (bitLength | 0);
+        for (let j = 0; j < words.length;) {
+          const w = words.slice(j, j += 16), oldHash = hash.slice(0);
+          hash = hash.slice(0, 8);
+          for (let i = 0; i < 64; i++) {
+            const w15 = w[i - 15], w2 = w[i - 2];
+            const a = hash[0], e = hash[4];
+            const temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+              + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i]
+              + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+              + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+            const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+              + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+            hash = [(temp1 + temp2) | 0].concat(hash);
+            hash[4] = (hash[4] + temp1) | 0;
+          }
+          for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+        }
+        for (let i = 0; i < 8; i++) {
+          for (let j = 3; j + 1; j--) {
+            const b = (hash[i] >> (j * 8)) & 255;
+            result += ((b < 16) ? "0" : "") + b.toString(16);
+          }
+        }
+        return result;
+      }
+
+      const GENESIS = "0".repeat(64);
+      const FAULT_KEYS = ["clean", "stale", "unit", "missing"];
+
+      // Deep links: ?scenario=s1..s6&fault=clean|stale|unit|missing (invalid or missing values fall back to s1 / clean)
+      function readDeepLink() {
+        let params;
+        try { params = new URLSearchParams(window.location.search); } catch (e) { params = new URLSearchParams(""); }
+        const sc = String(params.get("scenario") || "").trim().toLowerCase();
+        const fault = String(params.get("fault") || "").trim().toLowerCase();
+        return {
+          scenarioId: DATA.scenarios.some((s) => s.id === sc) ? sc : DATA.scenarios[0].id,
+          fault: FAULT_KEYS.includes(fault) ? fault : "clean",
+        };
+      }
+      function writeDeepLink() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          params.set("scenario", state.scenarioId);
+          params.set("fault", state.fault);
+          window.history.replaceState(null, "", `${window.location.pathname}?${params.toString()}${window.location.hash}`);
+        } catch (e) { /* some browsers block replaceState on file:// — the demo still works */ }
+      }
+
+      const initial = readDeepLink();
+      const state = {
+        scenarioId: initial.scenarioId,
+        fault: initial.fault,
+        assessmentIdx: 0,
+        audit: [], // append-only across session, mirrors HoldQueue + TierZeroGraphStore
+      };
+
+      const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const pct = (r) => (r * 100).toFixed(1) + "%";
+      const latestWarm = (b, long) => {
+          const t = b.latency_latest_ms;
+          if (!t) return long ? "latest warm-run timing not synced" : "latest warm-run timing not synced";
+          return long ? `latest verified warm run: ${t.median_ms.toFixed(2)} ms median, ${t.p95_ms.toFixed(2)} ms p95` : `latest warm run: ${t.median_ms.toFixed(2)} ms median / ${t.p95_ms.toFixed(2)} ms p95`;
+        };
+
+      function currentScenario() { return DATA.scenarios.find((s) => s.id === state.scenarioId); }
+      function currentVariant() { return currentScenario().variants[state.fault]; }
+
+      function badgeForPriority(prio) {
+        if (prio === "PRIORITY_1_HARD_STOP") return '<span class="badge p1">PRIORITY-1 HARD-STOP</span>';
+        if (prio === "PRIORITY_2_ADVISORY") return '<span class="badge p2">PRIORITY-2 ADVISORY</span>';
+        if (prio === "DOWNGRADED_PASSIVE_NOTE") return '<span class="badge ok">PASSIVE CHART NOTE (SUPPRESSED)</span>';
+        return '<span class="badge neutral">NO ALERT</span>';
+      }
+
+      function renderHeader() {
+        const b = DATA.benchmark;
+        const c = DATA.store.counts;
+        document.getElementById("store-meta").textContent =
+          `store/tierzero.rl: ${c.Drug} drugs · ${c.DrugClass} classes · ${c.IS_A} IS_A edges · ${c.relationships} rels · ${DATA.store.vault_pages} vault notes`;
+        document.getElementById("stake-mins").textContent =
+          `${b.review_time_model.minutes_saved_per_100_context_safe_orders} min / 100 context-safe orders`;
+
+        const kpis = [
+          {
+            num: `${b.priority1_silent_drop.tierzero.k}/${b.priority1_silent_drop.n} (${pct(b.priority1_silent_drop.tierzero.rate)})`,
+            cls: "good",
+            lbl: `Priority-1 silent drops (vs ${b.priority1_silent_drop.flat_baseline_no_alert.k}/${b.priority1_silent_drop.n} flat baseline, ${b.priority1_silent_drop.context_only_ablation.k}/${b.priority1_silent_drop.n} context-only ablation)`
+          },
+          {
+            num: `${b.context_safe_popups.tierzero.k}/${b.context_safe_popups.n} (${pct(b.context_safe_popups.tierzero.rate)})`,
+            cls: "good",
+            lbl: `Context-safe modal pop-ups (vs ${b.context_safe_popups.flat_baseline.k}/${b.context_safe_popups.n} flat baseline = ${b.context_safe_popups.interruptive_alert_reduction_pct.toFixed(0)}% reduction)`
+          },
+          {
+            num: `${b.fail_closed_traps.tierzero.k}/${b.fail_closed_traps.n} (${pct(b.fail_closed_traps.tierzero.rate)})`,
+            cls: "good",
+            lbl: `Fail-closed lab traps caught (stale >24h, unit mismatch, missing; vs 0/${b.fail_closed_traps.n} flat baseline)`
+          },
+          {
+            num: b.latency_band_ms.band_label,
+            cls: "",
+            lbl: `Relate Cypher latency band (${latestWarm(b, true)}; n=${b.meta.n})`
+          }
+        ];
+        document.getElementById("kpi-grid").innerHTML = kpis.map((k) =>
+          `<div class="kpi"><div class="num ${k.cls}">${esc(k.num)}</div><div class="lbl">${esc(k.lbl)}</div></div>`
+        ).join("");
+      }
+
+      function renderScenarios() {
+        const el = document.getElementById("scenario-grid");
+        el.innerHTML = DATA.scenarios.map((sc) => {
+          const cleanPrio = sc.variants.clean.result.final_priority;
+          const active = sc.id === state.scenarioId ? "active" : "";
+          const pill = cleanPrio === "PRIORITY_1_HARD_STOP"
+            ? '<span class="badge p1">P1 Stop</span>'
+            : '<span class="badge ok">Passive</span>';
+          return `<button class="sc-btn ${active}" data-sc="${esc(sc.id)}">
+            <div class="sc-head"><span class="sc-id">${esc(sc.id.toUpperCase())}</span>${pill}</div>
+            <div class="sc-title">${esc(sc.title)}</div>
+            <div class="sc-drugs">${esc(sc.drugs.join(" + "))}</div>
+          </button>`;
+        }).join("");
+        el.querySelectorAll(".sc-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.scenarioId = btn.dataset.sc;
+            state.fault = "clean";
+            state.assessmentIdx = 0;
+            clearGateMsg();
+            renderAllAndLink();
+          });
+        });
+
+        document.querySelectorAll(".fault-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.fault === state.fault);
+        });
+        const v = currentVariant();
+        const note = document.getElementById("fault-note");
+        if (state.fault !== "clean" && !v.effective) {
+          note.textContent = "This scenario has no lab on its hazard path (fixed label/allergy hard-stop). Pick S1, S2, S4, or S5 to trigger a lab-integrity fault.";
+        } else if (state.fault !== "clean") {
+          note.textContent = `Fault active: ${DATA.faults[state.fault]} enforced by fail-closed Relate gate.`;
+        } else {
+          note.textContent = "Try injecting a stale lab, unit mismatch, or missing lab on S1 to watch TierZero fail closed.";
+        }
+      }
+
+      function renderVerdicts() {
+        const sc = currentScenario();
+        const v = currentVariant();
+        const res = v.result;
+        if (state.assessmentIdx >= res.assessments.length) state.assessmentIdx = 0;
+
+        document.getElementById("tz-priority-badge").innerHTML = badgeForPriority(res.final_priority);
+
+        const labStr = v.labs.length
+          ? v.labs.map((l) => `LOINC ${l.loinc}: <strong>${l.value} ${esc(l.unit)}</strong> (${l.age_hours}h ago)`).join(" &bull; ")
+          : "No labs required on hazard path";
+        const allStr = sc.allergies.length
+          ? sc.allergies.map((a) => `${esc(a.class_id)} (${esc(a.severity)})`).join(", ")
+          : "None";
+        document.getElementById("patient-strip").innerHTML =
+          `<span><strong>Age:</strong> ${sc.age_years}y</span>` +
+          `<span><strong>Orders:</strong> ${esc(sc.drugs.join(", "))}</span>` +
+          `<span><strong>Labs:</strong> ${labStr}</span>` +
+          `<span><strong>Allergies:</strong> ${allStr}</span>`;
+
+        const tabsEl = document.getElementById("hazard-tabs");
+        tabsEl.innerHTML = res.assessments.map((a, idx) =>
+          `<button class="hz-tab ${idx === state.assessmentIdx ? "active" : ""}" data-idx="${idx}">${esc(a.hazard_id)} (${esc(a.domain)})</button>`
+        ).join("");
+        tabsEl.querySelectorAll(".hz-tab").forEach((b) => {
+          b.addEventListener("click", () => {
+            state.assessmentIdx = Number(b.dataset.idx);
+            renderVerdicts();
+            renderGraph();
+          });
+        });
+
+        const a = res.assessments[state.assessmentIdx];
+        if (!a) {
+          document.getElementById("tz-verdict-body").innerHTML = `
+            <div class="verdict-box ok">
+              <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--muted);">NO_ALERT</div>
+              <div class="verdict-title">NO ALERT</div>
+              <div style="font-size:13.5px;">No Relate Cypher traversal reached a Hazard node for this order set, so no hold and no pop-up are raised.</div>
+            </div>`;
+        } else {
+        const cls = a.priority === "PRIORITY_1_HARD_STOP" ? "p1" : (a.priority === "PRIORITY_2_ADVISORY" ? "p2" : "ok");
+        document.getElementById("tz-verdict-body").innerHTML = `
+          <div class="verdict-box ${cls}">
+            <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--muted);">${esc(a.control_tier)}</div>
+            <div class="verdict-title">${esc(a.title)}</div>
+            <div style="font-size:13.5px;margin-bottom:8px;">${esc(a.rationale)}</div>
+            <div class="metrics-inline">
+              <span class="chip">ISO 14971 P = ${a.iso_p1} × ${a.iso_p2} = ${a.iso_p}</span>
+              <span class="chip">Risk = S(${a.severity}) × P = ${a.iso_risk}</span>
+              <span class="chip">SFMEA RPN = ${a.rpn}</span>
+              ${a.fault ? `<span class="chip" style="border-color:#fca5a5;color:#991b1b;">Fault: ${esc(a.fault)}</span>` : ""}
+            </div>
+            <div style="font-size:12.5px;margin-top:6px;"><strong>Harm prevented:</strong> ${esc(a.harm)}</div>
+            <div style="font-size:12.5px;margin-top:3px;"><strong>Control action:</strong> ${esc(a.control)}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;"><strong>Reference:</strong> ${esc(a.evidence)}</div>
+          </div>`;
+        }
+
+        // Flat baseline comparison
+        const fl = v.flat;
+        document.getElementById("flat-priority-badge").innerHTML = fl.interruptive
+          ? '<span class="badge p1">INTERRUPTIVE POP-UP</span>'
+          : '<span class="badge neutral">NO ALERT (SILENT)</span>';
+
+        let flatNote = "";
+        if (!res.interruptive && fl.interruptive) {
+          flatNote = "Alert fatigue failure: flat rule ignores fresh in-range potassium & eGFR and fires an interruptive pop-up.";
+        } else if (res.interruptive && !fl.interruptive) {
+          flatNote = "Silent miss failure: flat pairwise DDI table has no allergy, renal-dose, or lab-integrity graph layer and stays silent on a Priority-1 hazard.";
+        } else if (state.fault !== "clean" && v.effective) {
+          flatNote = "Lab blindness: flat baseline cannot detect stale labs, wrong units (mg/dL), or missing labs.";
+        } else if (sc.id === "s2") {
+          flatNote = "Pairwise collapse: splits the 3-way triple-whammy into redundant separate pop-ups without electrolyte context.";
+        } else {
+          flatNote = "Fires a generic static pair pop-up with no ISO 14971 risk trace or pharmacist override hold queue.";
+        }
+        const flatAlertsHtml = fl.alerts.length
+          ? "<ul style='margin:6px 0 0;padding-left:18px;font-size:13px;'>" + fl.alerts.map((x) =>
+              `<li><code>${esc(x.hazard_id)}</code>: ${esc(x.title)} (${esc(x.drugs.join(" + "))})</li>`
+            ).join("") + "</ul>"
+          : "<div style='font-size:13px;color:var(--muted);margin-top:6px;'>0 alerts generated.</div>";
+
+        document.getElementById("flat-verdict-body").innerHTML = `
+          <div class="verdict-box ${fl.interruptive ? "p2" : ""}">
+            <div style="font-size:13px;font-weight:700;margin-bottom:5px;">${esc(flatNote)}</div>
+            <div style="font-size:12px;color:var(--muted);">Static ingredient-pair alerts fired (${fl.alerts.length}):</div>
+            ${flatAlertsHtml}
+          </div>
+          <div style="font-size:12.5px;color:var(--muted);margin-top:10px;">
+            <strong>Scenario summary:</strong> ${esc(sc.blurb)}
+          </div>`;
+      }
+
+      const NODE_COLORS = {
+        Patient: "#0284c7",
+        Visit: "#0369a1",
+        Drug: "#4f46e5",
+        DrugClass: "#7c3aed",
+        LabObservation: "#d97706",
+        Allergy: "#d97706",
+        Hazard: "#dc2626",
+        HazardousSituation: "#b91c1c",
+        Harm: "#991b1b",
+        ControlMeasure: "#059669",
+      };
+      const GRAPH = { W: 1240, H: 380, HW: 62, HH: 21, PAD_X: 74, PAD_Y: 30 };
+
+      // Topological IS_A hop depth of every DrugClass node: Drug = 0, class = 1 + max(depth of IS_A sources).
+      function classDepths(nodes, edges) {
+        const label = Object.fromEntries(nodes.map((n) => [n.id, n.label]));
+        const incoming = {};
+        edges.forEach((e) => {
+          if (e.rel === "IS_A" && label[e.target] === "DrugClass" && (label[e.source] === "Drug" || label[e.source] === "DrugClass")) {
+            (incoming[e.target] = incoming[e.target] || []).push(e.source);
+          }
+        });
+        const memo = {}, visiting = new Set();
+        const depth = (id) => {
+          if (label[id] !== "DrugClass") return 0;
+          if (memo[id] !== undefined) return memo[id];
+          if (visiting.has(id)) return 1; // cycle guard (the curated ontology is a DAG)
+          visiting.add(id);
+          const d = 1 + Math.max(0, ...(incoming[id] || []).map(depth));
+          visiting.delete(id);
+          return (memo[id] = d);
+        };
+        nodes.forEach((n) => { if (n.label === "DrugClass") depth(n.id); });
+        return memo;
+      }
+
+      // Point where the segment from rectangle centre (cx,cy) towards (tx,ty) leaves the node box.
+      function boxExit(cx, cy, tx, ty, pad) {
+        const dx = tx - cx, dy = ty - cy;
+        if (!dx && !dy) return { x: cx, y: cy };
+        const t = Math.min(dx ? (GRAPH.HW + pad) / Math.abs(dx) : Infinity, dy ? (GRAPH.HH + pad) / Math.abs(dy) : Infinity);
+        return { x: cx + dx * t, y: cy + dy * t };
+      }
+
+      const boxesOverlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+      function renderGraph() {
+        const v = currentVariant();
+        const a = v.result.assessments[state.assessmentIdx];
+        const svg = document.getElementById("graph-svg");
+        if (!a) {
+          document.getElementById("cypher-box").textContent = "No hazard path matched in the Relate graph for this order set (NO_ALERT): no traversal to display.";
+          document.getElementById("node-box").textContent = "No graph nodes on a hazard path.";
+          svg.innerHTML = `<text x="${GRAPH.W / 2}" y="${GRAPH.H / 2 - 8}" fill="#94a3b8" font-size="16" font-weight="700" text-anchor="middle">NO ALERT</text>
+            <text x="${GRAPH.W / 2}" y="${GRAPH.H / 2 + 16}" fill="#64748b" font-size="12" text-anchor="middle">No Relate Cypher traversal reached a Hazard node for this order set.</text>`;
+          return;
+        }
+        document.getElementById("cypher-box").textContent = a.cypher;
+
+        // Columns: Patient | Visit | Drug/Allergy | DrugClass hop 1..D | Hazard/Lab | Situation | Harm/Control
+        const byId = Object.fromEntries(a.nodes.map((n) => [n.id, n]));
+        const depths = classDepths(a.nodes, a.edges);
+        const maxDepth = Math.max(0, ...Object.values(depths));
+        const colKeys = ["Patient", "Visit", "OrderOrAllergy"];
+        for (let d = 1; d <= maxDepth; d++) colKeys.push("DrugClass" + d);
+        colKeys.push("HazardOrLab", "HazardousSituation", "Outcome");
+        const step = (GRAPH.W - 2 * GRAPH.PAD_X) / (colKeys.length - 1);
+        const colX = Object.fromEntries(colKeys.map((k, i) => [k, Math.round(GRAPH.PAD_X + i * step)]));
+        const colOf = (n) => {
+          if (n.label === "DrugClass") return "DrugClass" + (depths[n.id] || 1);
+          if (n.label === "Harm" || n.label === "ControlMeasure") return "Outcome";
+          if (n.label === "Drug" || n.label === "Allergy") return "OrderOrAllergy";
+          if (n.label === "Hazard" || n.label === "LabObservation") return "HazardOrLab";
+          return colX[n.label] !== undefined ? n.label : "HazardOrLab";
+        };
+        const cols = {};
+        a.nodes.forEach((n) => { const c = colOf(n); (cols[c] = cols[c] || []).push(n); });
+
+        // Left-to-right barycentre ordering: each column is sorted by the mean y of its already-placed
+        // neighbours, so IS_A chains stay on one row instead of crossing each other.
+        const pos = {};
+        const usableH = GRAPH.H - 2 * GRAPH.PAD_Y;
+        const neighbours = {};
+        a.edges.forEach((e) => {
+          (neighbours[e.source] = neighbours[e.source] || []).push(e.target);
+          (neighbours[e.target] = neighbours[e.target] || []).push(e.source);
+        });
+        colKeys.forEach((col) => {
+          const list = cols[col];
+          if (!list) return;
+          const keyed = list.map((n, idx) => {
+            const ys = (neighbours[n.id] || []).filter((id) => pos[id]).map((id) => pos[id].y);
+            return { n, idx, key: ys.length ? ys.reduce((s, y) => s + y, 0) / ys.length : Infinity };
+          });
+          keyed.sort((p, q) => (p.key - q.key) || (p.idx - q.idx));
+          keyed.forEach(({ n }, idx) => {
+            pos[n.id] = { x: colX[col], y: Math.round(GRAPH.PAD_Y + (usableH * (idx + 1)) / (list.length + 1)), col };
+          });
+        });
+        const nodeBoxes = a.nodes.map((n) => ({ x: pos[n.id].x - GRAPH.HW - 2, y: pos[n.id].y - GRAPH.HH - 2, w: 2 * GRAPH.HW + 4, h: 2 * GRAPH.HH + 4 }));
+
+        const defs = `<defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"></path>
+          </marker>
+          <marker id="arrow-isa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"></path>
+          </marker>
+          <marker id="arrow-cm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"></path>
+          </marker>
+        </defs>`;
+
+        const placedLabels = [];
+        const lines = [], labels = [];
+        a.edges.forEach((e) => {
+          const s = pos[e.source], t = pos[e.target];
+          if (!s || !t) return;
+          const sameCol = s.col === t.col;
+          // Same-column edges bow to the right so they never run through the boxes stacked between them.
+          const ctrl = sameCol ? { x: s.x + GRAPH.HW + 46, y: (s.y + t.y) / 2 } : null;
+          const p1 = boxExit(s.x, s.y, ctrl ? ctrl.x : t.x, ctrl ? ctrl.y : t.y, 1);
+          const p2 = boxExit(t.x, t.y, ctrl ? ctrl.x : s.x, ctrl ? ctrl.y : s.y, 3);
+          const stroke = e.rel === "MITIGATED_BY" ? "#34d399" : (e.rel === "IS_A" ? "#a78bfa" : "#64748b");
+          const marker = e.rel === "MITIGATED_BY" ? "arrow-cm" : (e.rel === "IS_A" ? "arrow-isa" : "arrow");
+          const d = ctrl
+            ? `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${ctrl.x.toFixed(1)} ${ctrl.y.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`
+            : `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} L ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+          lines.push(`<path d="${d}" fill="none" stroke="${stroke}" stroke-width="1.6" marker-end="url(#${marker})" opacity="0.9"></path>`);
+
+          // Edge label on a #0b1220 pill; slide along the edge until it clears every node box and earlier label.
+          const at = (f) => ctrl
+            ? { x: (1 - f) * (1 - f) * p1.x + 2 * (1 - f) * f * ctrl.x + f * f * p2.x, y: (1 - f) * (1 - f) * p1.y + 2 * (1 - f) * f * ctrl.y + f * f * p2.y }
+            : { x: p1.x + (p2.x - p1.x) * f, y: p1.y + (p2.y - p1.y) * f };
+          const w = e.rel.length * 5.6 + 10, h = 13;
+          // Candidates: slide along the edge first, then lift the pill just above/below the line
+          // (needed where adjacent columns leave a gap narrower than the label).
+          let best = null;
+          const inView = (b) => b.x >= 0 && b.y >= 0 && b.x + b.w <= GRAPH.W && b.y + b.h <= GRAPH.H;
+          search:
+          for (const dy of [0, -12, 12, -26, 26, -38, 38]) {
+            for (const f of [0.5, 0.38, 0.62, 0.28, 0.72, 0.2, 0.8]) {
+              const m = at(f);
+              const box = { x: m.x - w / 2, y: m.y + dy - h / 2, w, h };
+              if (!inView(box) || nodeBoxes.some((b) => boxesOverlap(box, b))) continue;
+              if (!placedLabels.some((b) => boxesOverlap(box, b))) { best = box; break search; }
+              if (!best) best = box; // clears every node; may touch another pill
+            }
+          }
+          if (!best) { const m = at(0.5); best = { x: m.x - w / 2, y: m.y - h / 2, w, h }; }
+          placedLabels.push(best);
+          labels.push(`<g pointer-events="none">
+            <rect x="${best.x.toFixed(1)}" y="${best.y.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="6.5" fill="#0b1220" stroke="${stroke}" stroke-opacity="0.45" stroke-width="0.8"></rect>
+            <text x="${(best.x + w / 2).toFixed(1)}" y="${(best.y + 9.6).toFixed(1)}" fill="#cbd5e1" font-size="8.6" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">${esc(e.rel)}</text>
+          </g>`);
+        });
+
+        const nodesSvg = a.nodes.map((n) => {
+          const p = pos[n.id];
+          const fill = NODE_COLORS[n.label] || "#334155";
+          const shortName = n.name.length > 18 ? n.name.slice(0, 17) + "…" : n.name;
+          return `<g class="node-group" data-nid="${esc(n.id)}" transform="translate(${p.x - GRAPH.HW},${p.y - GRAPH.HH})">
+            <title>${esc(n.label)}: ${esc(n.name)}</title>
+            <rect width="${2 * GRAPH.HW}" height="${2 * GRAPH.HH}" rx="7" fill="${fill}" stroke="#e2e8f0" stroke-width="1.2"></rect>
+            <text x="${GRAPH.HW}" y="15" fill="#e2e8f0" font-size="9" font-weight="700" text-anchor="middle" opacity="0.9">${esc(n.label)}</text>
+            <text x="${GRAPH.HW}" y="30" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">${esc(shortName)}</text>
+          </g>`;
+        }).join("");
+
+        // Paint order: lines, then nodes, then label pills on top so no label is ever hidden by a box.
+        svg.innerHTML = defs + lines.join("") + nodesSvg + labels.join("");
+        svg.querySelectorAll(".node-group").forEach((g) => {
+          g.addEventListener("click", () => {
+            const node = byId[g.dataset.nid];
+            document.getElementById("node-box").textContent = JSON.stringify(node, null, 2);
+          });
+        });
+        const firstInteresting = a.nodes.find((n) => n.label === "ControlMeasure") || a.nodes[0];
+        if (firstInteresting) {
+          document.getElementById("node-box").textContent = JSON.stringify(firstInteresting, null, 2);
+        }
+      }
+
+      // ---- HITL HoldQueue state mirroring src/tierzero/engine.py::HoldQueue ----
+      function effectiveEntries(holdId) {
+        let eff = [];
+        for (const e of state.audit) {
+          if (e.hold_id !== holdId) continue;
+          if (e.kind === "DECISION") eff.push(e);
+          else if (e.kind === "UNDO") eff = eff.filter((x) => x.seq !== e.target_seq);
+        }
+        return eff;
+      }
+
+      function holdStatus(holdId) {
+        const eff = effectiveEntries(holdId);
+        if (!eff.length) return "PENDING";
+        return eff[eff.length - 1].action === "APPROVE_OVERRIDE" ? "APPROVED_OVERRIDE" : "ORDER_REJECTED";
+      }
+
+      function verifyChain() {
+        let prev = GENESIS;
+        for (let i = 0; i < state.audit.length; i++) {
+          const e = state.audit[i];
+          const raw = [e.seq, e.kind, e.hold_id, e.pharmacist_id, e.action, e.rationale, e.ts, e.target_seq, prev].join("|");
+          if (e.seq !== i || e.prev_hash !== prev || sha256(raw) !== e.hash) return false;
+          prev = e.hash;
+        }
+        return true;
+      }
+
+      function appendAudit(kind, holdId, pharmacistId, action, rationale, targetSeq = -1) {
+        const seq = state.audit.length;
+        const prev = seq ? state.audit[seq - 1].hash : GENESIS;
+        const ts = new Date().toISOString().replace(/\.\d{3}Z$/, "+00:00");
+        const raw = [seq, kind, holdId, pharmacistId, action, rationale, ts, targetSeq, prev].join("|");
+        const hash = sha256(raw);
+        state.audit.push({ seq, kind, hold_id: holdId, pharmacist_id: pharmacistId, action, rationale, ts, target_seq: targetSeq, prev_hash: prev, hash });
+      }
+
+      function showGateMsg(msg, isErr) {
+        const el = document.getElementById("gate-msg");
+        el.textContent = msg;
+        el.className = "gate-msg " + (isErr ? "err" : "ok");
+      }
+      function clearGateMsg() {
+        const el = document.getElementById("gate-msg");
+        el.className = "gate-msg";
+        el.textContent = "";
+      }
+
+      function renderHitl() {
+        const v = currentVariant();
+        const res = v.result;
+        const holdId = res.hold_id;
+        const banner = document.getElementById("hitl-banner");
+        const statusBadge = document.getElementById("hold-status-badge");
+        const btns = ["btn-break-gate", "btn-approve", "btn-reject", "btn-undo"].map((id) => document.getElementById(id));
+
+        if (!holdId) {
+          statusBadge.innerHTML = '<span class="badge ok">NO HOLD REQUIRED (PASSIVE NOTE)</span>';
+          banner.innerHTML = "This context-safe order passed TierZero without an interruptive hold. Click <strong>Inject Stale Lab</strong>, <strong>Unit Mismatch</strong>, or select <strong>S2–S6</strong> to test the pharmacist hard-stop gate.";
+          btns.forEach((b) => { b.disabled = true; });
+        } else {
+          const st = holdStatus(holdId);
+          const eff = effectiveEntries(holdId);
+          if (st === "PENDING") {
+            statusBadge.innerHTML = `<span class="badge p1">ORDER HELD (${esc(holdId)}) — FINALIZATION LOCKED</span>`;
+            banner.innerHTML = `Order <code>${esc(res.visit_id)}</code> is parked in the Relate Pharmacist Hold Queue (<code>${esc(holdId)}</code>). Order finalization is <strong>blocked</strong> until a pharmacist submits a signed override or rejection with rationale (&ge;12 chars).`;
+          } else if (st === "APPROVED_OVERRIDE") {
+            statusBadge.innerHTML = `<span class="badge ok">OVERRIDE APPROVED (${esc(holdId)}) — FINALIZABLE</span>`;
+            banner.innerHTML = `Pharmacist override logged in append-only Relate audit trail. Click <strong>Undo Last Decision</strong> to re-lock the hold without erasing prior history.`;
+          } else {
+            statusBadge.innerHTML = `<span class="badge p1">ORDER REJECTED (${esc(holdId)}) — BLOCKED</span>`;
+            banner.innerHTML = `Order rejected by pharmacist and recorded in append-only audit trail. Click <strong>Undo Last Decision</strong> to reopen review.`;
+          }
+          document.getElementById("btn-break-gate").disabled = false;
+          document.getElementById("btn-approve").disabled = st !== "PENDING";
+          document.getElementById("btn-reject").disabled = st !== "PENDING";
+          document.getElementById("btn-undo").disabled = eff.length === 0;
+        }
+
+        const valid = verifyChain();
+        const cb = document.getElementById("chain-badge");
+        cb.className = "badge " + (valid ? "ok" : "p1");
+        cb.textContent = valid ? `SHA-256 Chain Valid (${state.audit.length} entries)` : "Chain Integrity Error";
+
+        const listEl = document.getElementById("audit-list");
+        if (!state.audit.length) {
+          listEl.innerHTML = '<div style="font-size:12.5px;color:var(--muted);">No pharmacist decisions recorded yet. Trigger a Priority-1 hold (or fault injection) and click the gate controls on the left.</div>';
+        } else {
+          listEl.innerHTML = state.audit.slice().reverse().map((e) => {
+            const cls = e.kind === "UNDO" ? "undo" : (e.action === "REJECT_ORDER" ? "reject" : "");
+            return `<div class="audit-item ${cls}">
+              <div><strong>#${e.seq} ${esc(e.kind)}: ${esc(e.action)}</strong> &bull; <code>${esc(e.hold_id)}</code> &bull; by <strong>${esc(e.pharmacist_id)}</strong></div>
+              <div style="margin-top:2px;">${esc(e.rationale)}</div>
+              <div class="hash-line">hash: ${e.hash.slice(0, 24)}… &larr; prev: ${e.prev_hash.slice(0, 16)}… &bull; ${esc(e.ts)}</div>
+            </div>`;
+          }).join("");
+        }
+      }
+
+      function renderBenchmarkTable() {
+        const b = DATA.benchmark;
+        const rows = [
+          ["Priority-1 catch (45 gold P1 cases)", `${b.priority1_catch.tierzero.k}/${b.priority1_catch.tierzero.n} (${pct(b.priority1_catch.tierzero.rate)}, CI ${pct(b.priority1_catch.tierzero.lo)}–${pct(b.priority1_catch.tierzero.hi)})`, `${b.priority1_catch.flat_baseline.k}/${b.priority1_catch.flat_baseline.n} (${pct(b.priority1_catch.flat_baseline.rate)})`],
+          ["Priority-1 silent drops (63 gold-P1 incl. 18 traps)", `${b.priority1_silent_drop.tierzero.k}/${b.priority1_silent_drop.n} (${pct(b.priority1_silent_drop.tierzero.rate)}, CI ${pct(b.priority1_silent_drop.tierzero.lo)}–${pct(b.priority1_silent_drop.tierzero.hi)})`, `${b.priority1_silent_drop.flat_baseline_no_alert.k}/${b.priority1_silent_drop.n} (${pct(b.priority1_silent_drop.flat_baseline_no_alert.rate)}) · Context-only ablation: ${b.priority1_silent_drop.context_only_ablation.k}/${b.priority1_silent_drop.n}`],
+          ["Fail-closed lab integrity traps caught (18 traps)", `${b.fail_closed_traps.tierzero.k}/${b.fail_closed_traps.n} (${pct(b.fail_closed_traps.tierzero.rate)}, CI ${pct(b.fail_closed_traps.tierzero.lo)}–${pct(b.fail_closed_traps.tierzero.hi)})`, `0/${b.fail_closed_traps.n} (0.0%)`],
+          ["Modal pop-ups on context-safe orders (45 cases)", `${b.context_safe_popups.tierzero.k}/${b.context_safe_popups.n} (${pct(b.context_safe_popups.tierzero.rate)}) · ${b.context_safe_popups.tierzero_passive_notes} passive notes`, `${b.context_safe_popups.flat_baseline.k}/${b.context_safe_popups.n} (${pct(b.context_safe_popups.flat_baseline.rate)})`],
+          ["Interruptive alert reduction (context-safe stratum)", `${b.context_safe_popups.interruptive_alert_reduction_pct.toFixed(1)}%`, "Baseline reference"],
+          ["Modelled review time saved / 100 context-safe orders", `${b.review_time_model.minutes_saved_per_100_context_safe_orders} min (at 30 s/avoided modal; modelled)`, "—"],
+          ["End-to-end Relate Cypher latency (median / p95)", `${b.latency_band_ms.band_label} band (${latestWarm(b, false)})`, "In-memory Python dict"],
+        ];
+        document.getElementById("bench-table").innerHTML =
+          `<thead><tr><th>Test-Harness Metric (n = ${b.meta.n} Curated Vignettes)</th><th>TierZero CDS (Relate)</th><th>Flat Pairwise Baseline</th></tr></thead>` +
+          `<tbody>${rows.map((r) => `<tr><td>${esc(r[0])}</td><td><strong>${esc(r[1])}</strong></td><td>${esc(r[2])}</td></tr>`).join("")}</tbody>`;
+      }
+
+      function renderStoreCard() {
+        const c = DATA.store.counts;
+        document.getElementById("store-fact-counts").innerHTML =
+          `${c.Drug} drugs · ${c.DrugClass} classes · ${c.IS_A} <code>IS_A</code> edges · ${c.relationships} relationships. ` +
+          `Opened with <code>read_only=True</code> by <code>tierzero inspect</code>: the committed file stays byte-identical.`;
+        document.getElementById("store-fact-vault").textContent = String(DATA.store.vault_pages);
+
+        const cy = DATA.cypher || {};
+        const core = [
+          ["CY_ROLES", "Hazard roles via multi-hop IS_A", cy.roles],
+          ["CY_DUP", "Duplicate therapy (same class, two drugs)", cy.duplicate],
+          ["CY_ALLERGY_DIRECT", "Ordered drug inside the allergen class", cy.allergy_direct],
+          ["CY_ALLERGY_CROSS", "Allergy class cross-reactivity edge", cy.allergy_cross],
+          ["CY_SITUATION", "ISO 14971 hazard -> situation -> harm chain", cy.situation],
+          ["CY_CONTROL", "ControlMeasure lookup by tier", cy.control],
+        ].filter((x) => x[2]);
+        document.getElementById("cy-list").innerHTML = core.map(([name, what, q]) =>
+          `<div class="cy-item"><div class="cy-name">${esc(name)} — ${esc(what)}</div><pre class="code">${esc(q)}</pre></div>`
+        ).join("");
+
+        const cmds = [
+          ["Install (offline, no keys)", 'pip install -e ".[dev]"'],
+          ["Open the store read-only", "tierzero inspect"],
+          ["Ad-hoc read-only Cypher", `tierzero inspect --cypher "MATCH (d:Drug {generic_name:'spironolactone'})-[:IS_A*1..4]->(c:DrugClass) RETURN c.concept_id AS class_id"`],
+          ["Context-safe order (passive note)", "tierzero check --drugs lisinopril spironolactone --k 4.1 --egfr 78"],
+          ["Same order, 31 h old labs (fail closed)", "tierzero check --drugs lisinopril spironolactone --k 4.1 --egfr 78 --lab-age 31"],
+          ["Prove the .rl file is untouched", "git diff --exit-code store/tierzero.rl"],
+        ];
+        const list = document.getElementById("cmd-list");
+        list.innerHTML = cmds.map(([what, cmd], i) =>
+          `<div class="cmd-row"><span class="cmd-what">${esc(what)}</span><code class="cmd" id="cmd-${i}">${esc(cmd)}</code>` +
+          `<button class="copy-btn" type="button" data-idx="${i}" aria-label="Copy command: ${esc(what)}">Copy</button></div>`
+        ).join("");
+        list.querySelectorAll(".copy-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const text = cmds[Number(btn.dataset.idx)][1];
+            const done = () => {
+              btn.textContent = "Copied";
+              btn.classList.add("done");
+              setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1400);
+            };
+            const fallback = () => {
+              const ta = document.createElement("textarea");
+              ta.value = text;
+              ta.setAttribute("readonly", "");
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand("copy"); done(); } catch (e) { /* select the text so the user can copy it */ }
+              document.body.removeChild(ta);
+            };
+            if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+            else fallback();
+          });
+        });
+      }
+
+      function renderAll() {
+        renderScenarios();
+        renderVerdicts();
+        renderGraph();
+        renderHitl();
+      }
+      function renderAllAndLink() {
+        renderAll();
+        writeDeepLink();
+      }
+
+      // Wire fault buttons
+      document.querySelectorAll(".fault-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.fault = btn.dataset.fault;
+          state.assessmentIdx = 0;
+          clearGateMsg();
+          renderAllAndLink();
+        });
+      });
+
+      // Wire HITL buttons
+      document.getElementById("btn-break-gate").addEventListener("click", () => {
+        showGateMsg("OverrideGateError: rationale must be at least 12 characters. Order remains LOCKED in the pharmacist hold queue.", true);
+      });
+      document.getElementById("btn-fill-sample").addEventListener("click", () => {
+        document.getElementById("rph-rationale").value = "Discussed with attending; repeat BMP ordered stat and dose held pending fresh potassium result.";
+      });
+
+      function handleDecision(action) {
+        const holdId = currentVariant().result.hold_id;
+        if (!holdId) return;
+        const rph = document.getElementById("rph-id").value.trim();
+        const rat = document.getElementById("rph-rationale").value.trim();
+        if (!rph) return showGateMsg("OverrideGateError: pharmacist_id is required.", true);
+        if (rat.length < 12) return showGateMsg("OverrideGateError: rationale must be at least 12 characters.", true);
+        if (holdStatus(holdId) !== "PENDING") return showGateMsg("OverrideGateError: hold already decided; click Undo first.", true);
+        appendAudit("DECISION", holdId, rph, action, rat);
+        showGateMsg(`Recorded ${action} on ${holdId} (SHA-256 chain entry #${state.audit.length - 1}).`, false);
+        renderHitl();
+      }
+
+      document.getElementById("btn-approve").addEventListener("click", () => handleDecision("APPROVE_OVERRIDE"));
+      document.getElementById("btn-reject").addEventListener("click", () => handleDecision("REJECT_ORDER"));
+      document.getElementById("btn-undo").addEventListener("click", () => {
+        const holdId = currentVariant().result.hold_id;
+        if (!holdId) return;
+        const eff = effectiveEntries(holdId);
+        if (!eff.length) return showGateMsg("OverrideGateError: nothing to undo.", true);
+        const rph = document.getElementById("rph-id").value.trim();
+        if (!rph) return showGateMsg("OverrideGateError: pharmacist_id is required.", true);
+        const target = eff[eff.length - 1];
+        appendAudit("UNDO", holdId, rph, "UNDO", `Reverted decision #${target.seq} for renewed pharmacist review.`, target.seq);
+        showGateMsg(`Appended UNDO for decision #${target.seq}. Hold ${holdId} is re-locked as PENDING.`, false);
+        renderHitl();
+      });
+
+      renderHeader();
+      renderBenchmarkTable();
+      renderStoreCard();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
