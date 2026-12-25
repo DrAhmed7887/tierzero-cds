@@ -8,19 +8,28 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "20"
-      - name: Install package and dev dependencies
-        run: python -m pip install --upgrade pip && pip install -e ".[dev]"
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/uv
+          key: uv-tierzero-py312-${{ hashFiles('pyproject.toml') }}
+      - name: Install package and dev dependencies (cached uv)
+        run: uv pip install --system -e ".[dev]"
       - name: Offline tests
         run: pytest -v
       - name: Benchmark (must produce zero drift in eval/results.json)
